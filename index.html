@@ -96,6 +96,13 @@ details[open] summary::after{transform:rotate(-90deg)}
 details ul{margin:12px 0 0 18px;color:var(--ink-2);font-size:15px}
 details li{margin:4px 0}
 
+.card.feature{grid-column:1/-1;flex-direction:row;gap:40px;align-items:center}
+.ftext{flex:1;display:flex;flex-direction:column;min-width:0}
+.tour{width:260px;flex:none}
+.tour polygon{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;opacity:.9}
+.tour g circle{fill:var(--ink)}
+.tour .start{fill:none;stroke:var(--accent);stroke-width:2}
+
 /* timeline lists */
 .tl{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
@@ -131,6 +138,8 @@ footer a{color:var(--ink-2)}
   .links{display:none}
   .seg{margin-left:auto}
   .grid,.tiles{grid-template-columns:1fr}
+  .card.feature{flex-direction:column-reverse;align-items:stretch}
+  .tour{width:200px;margin:0 auto}
   .skills{grid-template-columns:1fr 1fr}
   .now .row,.item{grid-template-columns:1fr;gap:4px}
   .hero{padding-top:64px}
@@ -212,6 +221,21 @@ footer a{color:var(--ink-2)}
     <p class="eyebrow rv"><span lang="fr">Projets</span><span lang="en">Projects</span></p>
     <h2 class="rv"><span lang="fr">Des maths, en pratique.</span><span lang="en">Maths, in practice.</span></h2>
     <div class="grid">
+
+      <article class="card alt-bg feature rv">
+        <div class="ftext">
+        <div class="ic" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="17" cy="18" r="2"/><circle cx="6" cy="17" r="2"/><path d="M7 6.5l10-1.2M18.6 7l-1.2 9M15 18H8M5.5 15V8"/></svg></div>
+        <div class="kicker"><span lang="fr">INSA Toulouse · Bureau d'études</span><span lang="en">INSA Toulouse · Research project</span></div>
+        <h3><span lang="fr">Le voyageur de commerce, par recuit simulé</span><span lang="en">The travelling salesman, by simulated annealing</span></h3>
+        <p><span lang="fr">Trouver le plus court circuit qui passe par toutes les villes, avec une chaîne de Markov qu'on « refroidit » peu à peu : elle explore d'abord, puis se fige sur un très bon circuit.</span><span lang="en">Finding the shortest tour through every city with a Markov chain that is slowly "cooled": it explores first, then settles on a very good tour.</span></p>
+        <details><summary><span lang="fr">En savoir plus</span><span lang="en">Read more</span></summary>
+          <ul lang="fr"><li>Théorie : mesures de Gibbs, algorithme de Metropolis–Hastings, théorèmes de Geman et de Hajek sur la décroissance de la température</li><li>Un schéma de refroidissement adaptatif en arctan, qui passe de l'exploration à l'exploitation : 8 essais sur 100 atteignent et gardent le minimum, contre 4 au mieux avec une constante fixe</li><li>Ajout d'une contrainte de passage forcé par une ville, via une pénalité, et étude du meilleur moment pour l'activer</li><li>Simulations de 20 à 500 villes</li><li>Avec Khanh-Hoang Duong</li></ul>
+          <ul lang="en"><li>Theory: Gibbs measures, the Metropolis–Hastings algorithm, Geman and Hajek theorems on temperature decay</li><li>An adaptive arctan cooling schedule that switches from exploration to exploitation: 8 runs out of 100 reach and keep the minimum, versus 4 at best with a fixed constant</li><li>A forced-visit constraint on one city, added as a penalty, and a study of when to switch it on</li><li>Simulations from 20 to 500 cities</li><li>With Khanh-Hoang Duong</li></ul>
+        </details>
+        <div class="chips"><span class="chip"><span lang="fr">Recuit simulé</span><span lang="en">Simulated annealing</span></span><span class="chip"><span lang="fr">Chaînes de Markov</span><span lang="en">Markov chains</span></span><span class="chip">Metropolis–Hastings</span><span class="chip"><span lang="fr">Optimisation combinatoire</span><span lang="en">Combinatorial optimization</span></span></div>
+        </div>
+        <svg class="tour" viewBox="0 0 240 220" aria-hidden="true"><polygon points="176.0,107.0 174.3,127.8 172.9,146.4 144.2,178.4 116.1,161.6 95.4,159.3 83.5,146.4 40.2,143.7 36.0,104.4 66.6,87.2 63.1,65.8 91.5,40.9 125.1,63.0 152.0,48.7 161.9,74.5 171.2,91.6"/><g><circle cx="176.0" cy="107.0" r="4.2"/><circle cx="174.3" cy="127.8" r="4.2"/><circle cx="172.9" cy="146.4" r="4.2"/><circle cx="144.2" cy="178.4" r="4.2"/><circle cx="116.1" cy="161.6" r="4.2"/><circle cx="95.4" cy="159.3" r="4.2"/><circle cx="83.5" cy="146.4" r="4.2"/><circle cx="40.2" cy="143.7" r="4.2"/><circle cx="36.0" cy="104.4" r="4.2"/><circle cx="66.6" cy="87.2" r="4.2"/><circle cx="63.1" cy="65.8" r="4.2"/><circle cx="91.5" cy="40.9" r="4.2"/><circle cx="125.1" cy="63.0" r="4.2"/><circle cx="152.0" cy="48.7" r="4.2"/><circle cx="161.9" cy="74.5" r="4.2"/><circle cx="171.2" cy="91.6" r="4.2"/></g><circle class="start" cx="176.0" cy="107.0" r="7"/></svg>
+      </article>
 
       <article class="card alt-bg rv">
         <div class="ic" style="background:linear-gradient(135deg,#0071e3,#42a1ff)"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></div>
