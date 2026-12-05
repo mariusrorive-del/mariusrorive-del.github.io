@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modèles d'IA — Marius Rorive</title>
+<meta name="description" content="Ce qui intéresse Marius Rorive dans les modèles d'IA : les maths derrière, les grands modèles de langage, la vérification de code, l'optimisation de processus et le calcul haute performance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'>MR</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">Marius Rorive</a>
+    <div class="links">
+      <a href="index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="index.html#experience"><span lang="fr">Expérience</span><span lang="en">Experience</span></a>
+      <a href="index.html#formation"><span lang="fr">Formation</span><span lang="en">Education</span></a>
+      <a href="index.html#plus"><span lang="fr">Au-delà des études</span><span lang="en">Beyond studies</span></a>
+      <a class="keep cur" href="ia.html" aria-current="page"><span lang="fr">IA</span><span lang="en">AI</span></a>
+    </div>
+    <div class="seg" role="group" aria-label="Langue / Language">
+      <button data-set="fr">FR</button><button data-set="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <p class="eyebrow rv"><span lang="fr">Intérêt</span><span lang="en">Interest</span></p>
+  <h1 class="rv"><span lang="fr">Les modèles d'IA.</span><span lang="en">AI models.</span></h1>
+  <p class="lead rv">
+    <span lang="fr">Je les regarde avec des yeux de matheux : derrière chaque modèle, il y a des <b>probabilités</b>, de l'<b>optimisation</b> et beaucoup d'<b>algèbre linéaire</b>. Ce qui m'intéresse, c'est comprendre pourquoi ça marche, et s'en servir pour des problèmes concrets.</span>
+    <span lang="en">I look at them as a mathematician: behind every model there is <b>probability</b>, <b>optimization</b> and a lot of <b>linear algebra</b>. What I care about is understanding why they work, and using them on real problems.</span>
+  </p>
+</header>
+
+<section class="band alt formula">
+  <div class="wrap">
+    <p class="eyebrow rv"><span lang="fr">Un pont avec mon bureau d'études</span><span lang="en">A bridge with my research project</span></p>
+    <div class="eq rv">
+      <div>
+        <span class="lbl"><span lang="fr">Mesure de Gibbs (recuit simulé)</span><span lang="en">Gibbs measure (simulated annealing)</span></span>
+        μ<sub>β</sub>(x) = <span class="frac"><span>e<sup>−β L(x)</sup></span><span>Σ<sub>y</sub> e<sup>−β L(y)</sup></span></span>
+      </div>
+      <div class="iff" aria-hidden="true">⟷</div>
+      <div>
+        <span class="lbl"><span lang="fr">Softmax (modèles de langage)</span><span lang="en">Softmax (language models)</span></span>
+        p(i) = <span class="frac"><span>e<sup>z<sub>i</sub> / T</sup></span><span>Σ<sub>j</sub> e<sup>z<sub>j</sub> / T</sup></span></span>
+      </div>
+    </div>
+    <p class="rv"><span lang="fr">C'est la même formule. La « température » d'un modèle de langage joue le même rôle que celle du recuit simulé : chaude, il explore ; froide, il choisit presque toujours l'option la plus probable.</span><span lang="en">It is the same formula. A language model's "temperature" plays the same role as in simulated annealing: hot, it explores; cold, it almost always picks the most likely option.</span></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow rv"><span lang="fr">Ce qui m'intéresse</span><span lang="en">What I'm interested in</span></p>
+    <h2 class="rv"><span lang="fr">Cinq angles.</span><span lang="en">Five angles.</span></h2>
+    <div class="topics">
+
+      <article class="card alt-bg rv">
+        <div class="ic" style="background:linear-gradient(135deg,#0071e3,#42a1ff)"><svg viewBox="0 0 24 24"><path d="M4 18c3-9 5-12 8-12s5 3 8 12"/><circle cx="12" cy="6" r="1.6"/></svg></div>
+        <div class="kicker"><span lang="fr">Fondations</span><span lang="en">Foundations</span></div>
+        <h3><span lang="fr">Les maths derrière</span><span lang="en">The maths behind</span></h3>
+        <p><span lang="fr">Entraîner un modèle, c'est minimiser une fonction de perte avec une descente de gradient stochastique. Prédire, c'est manipuler des lois de probabilité. Ce sont les outils de ma formation, appliqués à une autre échelle.</span><span lang="en">Training a model means minimizing a loss with stochastic gradient descent. Predicting means handling probability distributions. These are the tools of my degree, applied at a different scale.</span></p>
+        <div class="chips"><span class="chip"><span lang="fr">Optimisation</span><span lang="en">Optimization</span></span><span class="chip"><span lang="fr">Probabilités</span><span lang="en">Probability</span></span><span class="chip"><span lang="fr">Algèbre linéaire</span><span lang="en">Linear algebra</span></span></div>
+      </article>
+
+      <article class="card alt-bg rv">
+        <div class="ic" style="background:linear-gradient(135deg,#5e5ce6,#8e8cff)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+        <div class="kicker"><span lang="fr">Langage</span><span lang="en">Language</span></div>
+        <h3><span lang="fr">Les grands modèles de langage</span><span lang="en">Large language models</span></h3>
+        <p><span lang="fr">Un LLM prédit le mot suivant, rien de plus, et pourtant il sait résumer, traduire ou écrire du code. Je m'intéresse à l'architecture transformer et au mécanisme d'attention, mais aussi à leurs limites : erreurs sûres d'elles, et comment les évaluer.</span><span lang="en">An LLM predicts the next word, nothing more, and yet it can summarize, translate or write code. I'm interested in the transformer architecture and attention, and in their limits: confident mistakes, and how to evaluate them.</span></p>
+        <div class="chips"><span class="chip">Transformers</span><span class="chip"><span lang="fr">Attention</span><span lang="en">Attention</span></span><span class="chip"><span lang="fr">Évaluation</span><span lang="en">Evaluation</span></span></div>
+      </article>
+
+      <article class="card alt-bg rv">
+        <div class="ic" style="background:linear-gradient(135deg,#34c759,#6fdc8c)"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M10 13l2 2 3-5"/></svg></div>
+        <div class="kicker"><span lang="fr">Fiabilité</span><span lang="en">Reliability</span></div>
+        <h3><span lang="fr">L'IA pour vérifier du code</span><span lang="en">AI to verify code</span></h3>
+        <p><span lang="fr">Un modèle peut proposer du code, mais pas le garantir. L'idée qui me plaît : laisser l'IA proposer, et confier la preuve à des outils de vérification formelle (comme les solveurs SMT). C'est le cœur de VerifAI-HPC, un projet que je porte.</span><span lang="en">A model can propose code, but not guarantee it. The idea I like: let AI propose, and leave the proof to formal verification tools (such as SMT solvers). That is the heart of VerifAI-HPC, a project I lead.</span></p>
+        <div class="chips"><span class="chip"><span lang="fr">Vérification formelle</span><span lang="en">Formal verification</span></span><span class="chip"><span lang="fr">Solveurs SMT</span><span lang="en">SMT solvers</span></span><span class="chip">VerifAI-HPC</span></div>
+      </article>
+
+      <article class="card alt-bg rv">
+        <div class="ic" style="background:linear-gradient(135deg,#ff9f0a,#ffc457)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div>
+        <div class="kicker"><span lang="fr">Applications</span><span lang="en">Applications</span></div>
+        <h3><span lang="fr">L'optimisation de processus</span><span lang="en">Process optimization</span></h3>
+        <p><span lang="fr">Planifier une tournée, organiser des achats, réduire des délais : ce sont des problèmes d'optimisation, souvent trop gros pour être résolus exactement. Combiner modèles d'IA et méthodes comme le recuit simulé permet de trouver de très bonnes solutions en un temps raisonnable.</span><span lang="en">Planning a route, organizing purchasing, cutting delays: these are optimization problems, often too big to solve exactly. Combining AI models with methods like simulated annealing finds very good solutions in reasonable time.</span></p>
+        <div class="chips"><span class="chip"><span lang="fr">Optimisation combinatoire</span><span lang="en">Combinatorial optimization</span></span><span class="chip"><span lang="fr">Heuristiques</span><span lang="en">Heuristics</span></span><span class="chip"><span lang="fr">Recuit simulé</span><span lang="en">Simulated annealing</span></span></div>
+      </article>
+
+      <article class="card alt-bg wide rv">
+        <div class="ic" style="background:linear-gradient(135deg,#1d1d1f,#5a5a5f)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5"/></svg></div>
+        <div class="kicker"><span lang="fr">Courte présentation</span><span lang="en">In short</span></div>
+        <h3><span lang="fr">HPC et IA</span><span lang="en">HPC and AI</span></h3>
+        <p><span lang="fr">Entraîner ou faire tourner un modèle, c'est d'abord multiplier des matrices, des milliards de fois. Les performances se jouent sur le parallélisme, la mémoire cache et des bibliothèques comme BLAS : exactement le terrain du calcul haute performance (HPC). C'est là que mon travail en OpenMP et en algèbre linéaire dense rejoint l'IA.</span><span lang="en">Training or running a model is first of all multiplying matrices, billions of times. Performance comes down to parallelism, cache memory and libraries like BLAS: exactly the ground of high-performance computing (HPC). That is where my work with OpenMP and dense linear algebra meets AI.</span></p>
+        <div class="chips"><span class="chip">OpenMP</span><span class="chip">BLAS</span><span class="chip"><span lang="fr">Multiplication de matrices</span><span lang="en">Matrix multiplication</span></span><span class="chip"><span lang="fr">Parallélisme</span><span lang="en">Parallelism</span></span></div>
+      </article>
+
+    </div>
+    <a class="back rv" href="index.html">‹ <span lang="fr">Retour à l'accueil</span><span lang="en">Back to home</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marius Rorive</span>
+    <span><a href="https://www.linkedin.com/in/marius-rorive-71a400212/">LinkedIn</a> · <a href="https://github.com/mariusrorive-del">GitHub</a> · <a href="mailto:rorive@insa-toulouse.fr">rorive@insa-toulouse.fr</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.seg button');
+  function set(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
