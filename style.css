@@ -206,3 +206,10 @@ footer a{color:var(--ink-2)}
   .ev .d{height:auto}
 }
 #parcours{padding-top:8px}
+
+/* math skills tile */
+.sk.math{grid-column:1/-1}
+.sk.math dl{display:grid;grid-template-columns:220px 1fr;gap:10px 24px;font-size:15px}
+.sk.math dt{font-weight:600;color:var(--ink)}
+.sk.math dd{color:var(--ink-2)}
+@media (max-width:820px){.sk.math dl{grid-template-columns:1fr;gap:2px}.sk.math dd{margin-bottom:10px}}
