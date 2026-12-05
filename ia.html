@@ -31,17 +31,16 @@
 </nav>
 
 <header class="page-hero">
-  <p class="eyebrow rv"><span lang="fr">Intérêt</span><span lang="en">Interest</span></p>
-  <h1 class="rv"><span lang="fr">Les modèles d'IA.</span><span lang="en">AI models.</span></h1>
+  <h1 class="rv"><span lang="fr">Modèles d'IA</span><span lang="en">AI models</span></h1>
   <p class="lead rv">
-    <span lang="fr">Je les regarde avec des yeux de matheux : derrière chaque modèle, il y a des <b>probabilités</b>, de l'<b>optimisation</b> et beaucoup d'<b>algèbre linéaire</b>. Ce qui m'intéresse, c'est comprendre pourquoi ça marche, et s'en servir pour des problèmes concrets.</span>
-    <span lang="en">I look at them as a mathematician: behind every model there is <b>probability</b>, <b>optimization</b> and a lot of <b>linear algebra</b>. What I care about is understanding why they work, and using them on real problems.</span>
+    <span lang="fr">Sujets qui m'intéressent dans les modèles d'IA, et leur lien avec ma formation.</span>
+    <span lang="en">Topics I am interested in around AI models, and how they relate to my studies.</span>
   </p>
 </header>
 
 <section class="band alt formula">
   <div class="wrap">
-    <p class="eyebrow rv"><span lang="fr">Un pont avec mon bureau d'études</span><span lang="en">A bridge with my research project</span></p>
+    <h2 class="rv"><span lang="fr">Mesure de Gibbs et softmax</span><span lang="en">Gibbs measure and softmax</span></h2>
     <div class="eq rv">
       <div>
         <span class="lbl"><span lang="fr">Mesure de Gibbs (recuit simulé)</span><span lang="en">Gibbs measure (simulated annealing)</span></span>
@@ -53,14 +52,13 @@
         p(i) = <span class="frac"><span>e<sup>z<sub>i</sub> / T</sup></span><span>Σ<sub>j</sub> e<sup>z<sub>j</sub> / T</sup></span></span>
       </div>
     </div>
-    <p class="rv"><span lang="fr">C'est la même formule. La « température » d'un modèle de langage joue le même rôle que celle du recuit simulé : chaude, il explore ; froide, il choisit presque toujours l'option la plus probable.</span><span lang="en">It is the same formula. A language model's "temperature" plays the same role as in simulated annealing: hot, it explores; cold, it almost always picks the most likely option.</span></p>
+    <p class="rv"><span lang="fr">Les deux formules ont la même forme. Le paramètre de température joue le même rôle dans le recuit simulé et dans l'échantillonnage d'un modèle de langage.</span><span lang="en">Both formulas have the same form. The temperature parameter plays the same role in simulated annealing and in sampling from a language model.</span></p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <p class="eyebrow rv"><span lang="fr">Ce qui m'intéresse</span><span lang="en">What I'm interested in</span></p>
-    <h2 class="rv"><span lang="fr">Cinq angles.</span><span lang="en">Five angles.</span></h2>
+    <h2 class="rv"><span lang="fr">Sujets</span><span lang="en">Topics</span></h2>
     <div class="topics">
 
       <article class="card alt-bg rv">
@@ -83,8 +81,8 @@
         <div class="ic" style="background:linear-gradient(135deg,#34c759,#6fdc8c)"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M10 13l2 2 3-5"/></svg></div>
         <div class="kicker"><span lang="fr">Fiabilité</span><span lang="en">Reliability</span></div>
         <h3><span lang="fr">L'IA pour vérifier du code</span><span lang="en">AI to verify code</span></h3>
-        <p><span lang="fr">Un modèle peut proposer du code, mais pas le garantir. L'idée qui me plaît : laisser l'IA proposer, et confier la preuve à des outils de vérification formelle (comme les solveurs SMT). C'est le cœur de VerifAI-HPC, un projet que je porte.</span><span lang="en">A model can propose code, but not guarantee it. The idea I like: let AI propose, and leave the proof to formal verification tools (such as SMT solvers). That is the heart of VerifAI-HPC, a project I lead.</span></p>
-        <div class="chips"><span class="chip"><span lang="fr">Vérification formelle</span><span lang="en">Formal verification</span></span><span class="chip"><span lang="fr">Solveurs SMT</span><span lang="en">SMT solvers</span></span><span class="chip">VerifAI-HPC</span></div>
+        <p><span lang="fr">Un modèle peut proposer du code, mais pas le garantir. L'idée qui me plaît : laisser l'IA proposer, et confier la preuve à des outils de vérification formelle (comme les solveurs SMT). C'est le cœur de <a href="#verifai">VerifAI</a>, le projet que je porte.</span><span lang="en">A model can propose code, but not guarantee it. The idea I like: let AI propose, and leave the proof to formal verification tools (such as SMT solvers). That is the heart of <a href="#verifai">VerifAI</a>, the project I lead.</span></p>
+        <div class="chips"><span class="chip"><span lang="fr">Vérification formelle</span><span lang="en">Formal verification</span></span><span class="chip"><span lang="fr">Solveurs SMT</span><span lang="en">SMT solvers</span></span><span class="chip">VerifAI</span></div>
       </article>
 
       <article class="card alt-bg rv">
@@ -105,6 +103,50 @@
 
     </div>
     <a class="back rv" href="index.html">‹ <span lang="fr">Retour à l'accueil</span><span lang="en">Back to home</span></a>
+  </div>
+</section>
+
+<section class="band dark" id="verifai">
+  <div class="wrap">
+    <h2 class="rv">VerifAI</h2>
+    <p class="vlead rv"><span lang="fr">Projet que je porte : vérification formelle de fonctions C assistée par IA. Un modèle de langage propose les spécifications ; un solveur SMT les prouve ou fournit un contre-exemple.</span><span lang="en">A project I lead: AI-assisted formal verification of C functions. A language model proposes the specifications; an SMT solver proves them or returns a counterexample.</span></p>
+
+    <div class="steps">
+      <div class="step rv">
+        <div class="num">1</div>
+        <h4><span lang="fr">Spécification</span><span lang="en">Specification</span></h4>
+        <p><span lang="fr">Un modèle de langage rédige les contrats (ACSL) et les invariants de boucle de chaque fonction.</span><span lang="en">A language model writes the contracts (ACSL) and loop invariants of each function.</span></p>
+      </div>
+      <div class="step rv">
+        <div class="num">2</div>
+        <h4><span lang="fr">Preuve</span><span lang="en">Proof</span></h4>
+        <p><span lang="fr">Le code est traduit en obligations de preuve. Le solveur SMT Z3 les prouve, ou trouve un contre-exemple.</span><span lang="en">The code is turned into proof obligations. The Z3 SMT solver proves them, or finds a counterexample.</span></p>
+      </div>
+      <div class="step rv">
+        <div class="num">3</div>
+        <h4><span lang="fr">Contre-exemple</span><span lang="en">Counterexample</span></h4>
+        <p><span lang="fr">Chaque contre-exemple est recompilé et exécuté sur le vrai binaire .</span><span lang="en">Each counterexample is recompiled and run on the real binary.</span></p>
+      </div>
+    </div>
+
+    <div class="vgrid">
+      <div class="vbox rv">
+        <h4><span lang="fr">Principe</span><span lang="en">Principle</span></h4>
+        <p><span lang="fr">L'IA propose, le moteur décide. Rien de ce que suggère l'IA n'est gardé sans preuve, et l'outil affiche toujours ce qui est prouvé, ce qui est supposé et ce qui sort de son périmètre.</span><span lang="en">AI proposes, the engine decides. Nothing the AI suggests is kept without proof, and the tool always shows what is proven, what is assumed and what is out of scope.</span></p>
+      </div>
+      <div class="vbox rv">
+        <h4><span lang="fr">Erreurs détectées</span><span lang="en">Errors detected</span></h4>
+        <div class="chips"><span class="chip"><span lang="fr">Débordements de tableau</span><span lang="en">Array overflows</span></span><span class="chip"><span lang="fr">Dépassements arithmétiques</span><span lang="en">Arithmetic overflows</span></span><span class="chip"><span lang="fr">Divisions par zéro</span><span lang="en">Division by zero</span></span><span class="chip"><span lang="fr">Pointeurs nuls</span><span lang="en">Null pointers</span></span><span class="chip"><span lang="fr">Violations de contrat</span><span lang="en">Contract violations</span></span></div>
+      </div>
+      <div class="vbox rv">
+        <h4><span lang="fr">Optimisation</span><span lang="en">Optimization</span></h4>
+        <p><span lang="fr">Un optimiseur propose des versions plus rapides des fonctions prouvées, jusqu'à la parallélisation OpenMP, et ne garde que celles que le solveur prouve équivalentes à l'original.</span><span lang="en">An optimizer proposes faster versions of proven functions, up to OpenMP parallelization, and keeps only those the solver proves equivalent to the original.</span></p>
+      </div>
+      <div class="vbox rv">
+        <h4><span lang="fr">État</span><span lang="en">Status</span></h4>
+        <p><span lang="fr">Un prototype qui fonctionne : une application de bureau, une ligne de commande, et une extension VS Code qui souligne les erreurs directement dans l'éditeur.</span><span lang="en">A working prototype: a desktop app, a command line, and a VS Code extension that flags errors right in the editor.</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
