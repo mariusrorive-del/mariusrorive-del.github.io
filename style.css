@@ -97,6 +97,8 @@ details li{margin:4px 0}
 .plinks{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:500}
 .pwith{display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:start}
 .item .when .sep{display:none}
+.item > div > .desc:first-child{margin-top:0}
+.item .meta a{font-weight:500}
 .allp{display:inline-block;margin-top:28px;font-size:17px;font-weight:500}
 .tsp .tour{width:100%;display:block}
 .tsp-read{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;margin-top:6px}

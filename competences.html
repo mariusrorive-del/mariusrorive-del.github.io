@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compétences — Marius Rorive</title>
+<meta name="description" content="Les compétences de Marius Rorive et où il les a mises en pratique : probabilités et statistique, machine learning et LLM, Python, C et calcul haute performance, finance quantitative et d'entreprise, travail en équipe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'>MR</text></svg>">
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="index.html">Marius Rorive</a>
+    <div class="links">
+      <a href="projets.html"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a class="cur" href="competences.html" aria-current="page"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="index.html#experience"><span lang="fr">Expérience</span><span lang="en">Experience</span></a>
+      <a href="index.html#formation"><span lang="fr">Formation</span><span lang="en">Education</span></a>
+      <a href="index.html#plus"><span lang="fr">Au-delà des études</span><span lang="en">Beyond studies</span></a>
+      <a class="keep" href="ia.html">LLM</a>
+    </div>
+    <div class="seg" role="group" aria-label="Langue / Language">
+      <button data-set="fr">FR</button><button data-set="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <h1 class="rv"><span lang="fr">Compétences</span><span lang="en">Skills</span></h1>
+  <p class="lead rv">
+    <span lang="fr">Ce que je sais faire, et où je l'ai mis en pratique.</span>
+    <span lang="en">What I can do, and where I have put it into practice.</span>
+  </p>
+  <div class="toc rv" role="navigation" aria-label="Compétences">
+    <a href="#maths"><span lang="fr">Mathématiques</span><span lang="en">Mathematics</span></a>
+    <a href="#donnees"><span lang="fr">Données et IA</span><span lang="en">Data and AI</span></a>
+    <a href="#info"><span lang="fr">Informatique</span><span lang="en">Computer science</span></a>
+    <a href="#finance">Finance</a>
+    <a href="#ingenieur"><span lang="fr">Sciences de l'ingénieur</span><span lang="en">Engineering sciences</span></a>
+    <a href="#humain"><span lang="fr">Savoir-être</span><span lang="en">Soft skills</span></a>
+  </div>
+</header>
+
+<section class="band" id="maths">
+  <div class="wrap">
+    <h2 class="rv"><span lang="fr">Mathématiques</span><span lang="en">Mathematics</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when"><span lang="fr">Probabilités</span><span lang="en">Probability</span></div>
+        <div>
+          <p class="desc"><span lang="fr"><b>Théorèmes de convergence</b> (loi des grands nombres, théorème central limite), espérance conditionnelle, <b>martingales</b>, <b>chaînes de Markov</b>, mouvement brownien, <b>calcul stochastique</b>.</span><span lang="en"><b>Convergence theorems</b> (law of large numbers, central limit theorem), conditional expectation, <b>martingales</b>, <b>Markov chains</b>, Brownian motion, <b>stochastic calculus</b>.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#recuit"><span lang="fr">recuit simulé</span><span lang="en">simulated annealing</span></a> · <a href="projets.html#pricing"><span lang="fr">pricing de produits dérivés</span><span lang="en">derivatives pricing</span></a> · <a href="projets.html#heston"><span lang="fr">modèle de Heston</span><span lang="en">Heston model</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Statistique</span><span lang="en">Statistics</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Tests d'hypothèse, ANOVA, <b>régression linéaire</b>, <b>modèle linéaire généralisé</b>, régression logistique, <b>séries temporelles</b>, analyse en composantes principales.</span><span lang="en">Hypothesis testing, ANOVA, <b>linear regression</b>, <b>generalized linear models</b>, logistic regression, <b>time series</b>, principal component analysis.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#stats"><span lang="fr">analyse de données (ACP, classification)</span><span lang="en">data analysis (PCA, clustering)</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Optimisation et numérique</span><span lang="en">Optimization and numerics</span></div>
+        <div>
+          <p class="desc"><span lang="fr"><b>Optimisation</b>, analyse numérique, équations différentielles, <b>EDP</b>, schémas d'Euler explicite et implicite, méthodes de Monte-Carlo.</span><span lang="en"><b>Optimization</b>, numerical analysis, differential equations, <b>PDEs</b>, explicit and implicit Euler schemes, Monte Carlo methods.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#heston"><span lang="fr">schéma d'Euler et Monte-Carlo (Heston)</span><span lang="en">Euler scheme and Monte Carlo (Heston)</span></a> · <a href="projets.html#recuit"><span lang="fr">optimisation combinatoire</span><span lang="en">combinatorial optimization</span></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="donnees">
+  <div class="wrap">
+    <h2 class="rv"><span lang="fr">Données et IA</span><span lang="en">Data and AI</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when">Machine learning</div>
+        <div>
+          <p class="desc"><span lang="fr">Apprentissage supervisé (régression, classification, k plus proches voisins, <b>arbres de décision</b>, <b>forêts aléatoires</b>, SVM), validation croisée, compromis biais-variance, régularisation ridge et lasso, apprentissage non supervisé (<b>ACP</b>, <b>k-moyennes</b>, classification hiérarchique).</span><span lang="en">Supervised learning (regression, classification, k-nearest neighbors, <b>decision trees</b>, <b>random forests</b>, SVM), cross-validation, bias-variance trade-off, ridge and lasso regularization, unsupervised learning (<b>PCA</b>, <b>k-means</b>, hierarchical clustering).</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#stats"><span lang="fr">ACP, k-means et PAM sur 973 adhérents</span><span lang="en">PCA, k-means and PAM on 973 members</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Réseaux de neurones et LLM</span><span lang="en">Neural networks and LLMs</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Perceptron multicouche, descente de gradient, rétropropagation, <b>architecture transformer</b> et <b>mécanisme d'attention</b>, utilisation de modèles de langage dans un logiciel.</span><span lang="en">Multilayer perceptron, gradient descent, backpropagation, <b>transformer architecture</b> and <b>attention</b>, using language models inside software.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#mini-llm"><span lang="fr">Mini-LLM, un GPT codé depuis zéro</span><span lang="en">Mini-LLM, a GPT written from scratch</span></a> · <a href="projets.html#verifai">VerifAI</a> · <a href="projets.html#gridworld"><span lang="fr">sphinx de Gridworld (Ollama)</span><span lang="en">Gridworld's sphinx (Ollama)</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Analyse de données</span><span lang="en">Data analysis</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Nettoyage et exploration de données, <b>requêtes SQL</b>, indicateurs de performance, <b>tableaux de bord</b>, visualisation.</span><span lang="en">Data cleaning and exploration, <b>SQL queries</b>, performance indicators, <b>dashboards</b>, visualization.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="index.html#experience"><span lang="fr">stage à la DMAé (bases achats, tableau de bord Excel)</span><span lang="en">DMAé internship (procurement databases, Excel dashboard)</span></a> · <a href="projets.html#stats"><span lang="fr">analyse de données</span><span lang="en">data analysis</span></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="info">
+  <div class="wrap">
+    <h2 class="rv"><span lang="fr">Informatique</span><span lang="en">Computer science</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when"><span lang="fr">Langages</span><span lang="en">Languages</span></div>
+        <div>
+          <p class="desc"><b>Python</b>, <b>C</b>, <b>C++</b>, <b>R</b>, <b>SQL</b>, PHP, Java, Ada, VBA.</p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span>Python : <a href="projets.html#mini-llm">Mini-LLM</a>, <a href="projets.html#gridworld">Gridworld</a>, <a href="projets.html#heston">Heston</a> · C/C++ : <a href="projets.html#hpc"><span lang="fr">calcul haute performance</span><span lang="en">high-performance computing</span></a>, <a href="projets.html#verifai">VerifAI</a> · R : <a href="projets.html#stats"><span lang="fr">analyse de données</span><span lang="en">data analysis</span></a> · SQL : <a href="projets.html#web"><span lang="fr">base de données et site web</span><span lang="en">database and web app</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Librairies Python</span><span lang="en">Python libraries</span></div>
+        <div>
+          <p class="desc"><span lang="fr"><b>NumPy</b>, <b>pandas</b>, <b>SciPy</b> pour le calcul et les données ; Matplotlib et Plotly pour la visualisation ; <b>scikit-learn</b> et <b>PyTorch</b> pour l'apprentissage ; Django et Jupyter.</span><span lang="en"><b>NumPy</b>, <b>pandas</b>, <b>SciPy</b> for computing and data; Matplotlib and Plotly for visualization; <b>scikit-learn</b> and <b>PyTorch</b> for learning; Django and Jupyter.</span></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Calcul haute performance</span><span lang="en">High-performance computing</span></div>
+        <div>
+          <p class="desc"><span lang="fr"><b>OpenMP</b> (mémoire partagée), <b>MPI</b> (mémoire distribuée), <b>BLAS</b>, optimisation de la mémoire cache ; STL et bibliothèque standard C.</span><span lang="en"><b>OpenMP</b> (shared memory), <b>MPI</b> (distributed memory), <b>BLAS</b>, cache optimization; the STL and the C standard library.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#hpc"><span lang="fr">algèbre linéaire haute performance</span><span lang="en">high-performance linear algebra</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Outils et méthodes</span><span lang="en">Tools and methods</span></div>
+        <div>
+          <p class="desc"><span lang="fr"><b>Git</b> et <b>GitHub</b> (pull requests, revue de code, GitHub Actions), tests automatisés (pytest, unittest), <b>LaTeX</b>, Quarto, <b>Excel et VBA</b>.</span><span lang="en"><b>Git</b> and <b>GitHub</b> (pull requests, code review, GitHub Actions), automated testing (pytest, unittest), <b>LaTeX</b>, Quarto, <b>Excel and VBA</b>.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#gridworld"><span lang="fr">intégration continue de Gridworld</span><span lang="en">Gridworld's continuous integration</span></a> · <span lang="fr">rapports en LaTeX</span><span lang="en">reports in LaTeX</span> · <a href="index.html#experience"><span lang="fr">tableau de bord Excel à la DMAé</span><span lang="en">Excel dashboard at DMAé</span></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="finance">
+  <div class="wrap">
+    <h2 class="rv">Finance</h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when"><span lang="fr">Finance quantitative</span><span lang="en">Quantitative finance</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Modèle de Cox–Ross–Rubinstein, <b>absence d'arbitrage</b> et probabilité risque-neutre, <b>Black–Scholes</b>, <b>volatilité stochastique</b> (Heston), smile de volatilité, options exotiques, simulation.</span><span lang="en">Cox–Ross–Rubinstein model, <b>no-arbitrage</b> and risk-neutral probability, <b>Black–Scholes</b>, <b>stochastic volatility</b> (Heston), volatility smile, exotic options, simulation.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#pricing"><span lang="fr">pricing de produits dérivés</span><span lang="en">derivatives pricing</span></a> · <a href="projets.html#heston"><span lang="fr">modèle de Heston</span><span lang="en">Heston model</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Finance d'entreprise</span><span lang="en">Corporate finance</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Valorisation (<b>DCF</b>, multiples VE/EBITDA et PER, actif net corrigé), financement (capital, dette, obligations, <b>WACC</b>), <b>analyse financière</b> (bilan, compte de résultat, flux de trésorerie, ratios), choix d'investissement (VAN, TRI, délai de récupération), gestion de portefeuille.</span><span lang="en">Valuation (<b>DCF</b>, EV/EBITDA and P/E multiples, adjusted net asset value), financing (equity, debt, bonds, <b>WACC</b>), <b>financial analysis</b> (balance sheet, income statement, cash flows, ratios), investment decisions (NPV, IRR, payback period), portfolio management.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ingenieur">
+  <div class="wrap">
+    <h2 class="rv"><span lang="fr">Sciences de l'ingénieur</span><span lang="en">Engineering sciences</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when"><span lang="fr">Bases scientifiques</span><span lang="en">Scientific basics</span></div>
+        <div>
+          <p class="desc"><span lang="fr"><b>Physique générale</b>, <b>thermodynamique</b>, chimie générale, bases du <b>dessin industriel</b>, et un intérêt pour l'électricité et l'électronique.</span><span lang="en"><b>General physics</b>, <b>thermodynamics</b>, general chemistry, basics of <b>technical drawing</b>, and an interest in electricity and electronics.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#hydrogene"><span lang="fr">étude sur l'hydrogène chez Airbus</span><span lang="en">hydrogen study at Airbus</span></a> · <a href="projets.html#ballon"><span lang="fr">ballon-sonde avec le CNRS</span><span lang="en">weather balloon with CNRS</span></a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="humain">
+  <div class="wrap">
+    <h2 class="rv"><span lang="fr">Savoir-être</span><span lang="en">Soft skills</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when"><span lang="fr">Travail en équipe</span><span lang="en">Teamwork</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Se répartir le travail, <b>relire le code des autres</b> et intégrer le sien sans casser celui des autres ; projets menés à deux, trois et sept.</span><span lang="en">Splitting the work, <b>reviewing others' code</b> and integrating my own without breaking theirs; projects run in teams of two, three and seven.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#gridworld"><span lang="fr">Gridworld, à sept</span><span lang="en">Gridworld, team of seven</span></a> · <a href="projets.html#pricing"><span lang="fr">pricing, à trois</span><span lang="en">pricing, team of three</span></a> · <a href="projets.html#recuit"><span lang="fr">recuit simulé, à deux</span><span lang="en">simulated annealing, team of two</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Prise de parole</span><span lang="en">Public speaking</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Présenter clairement un sujet technique, et défendre un point de vue devant un public et un jury.</span><span lang="en">Presenting a technical topic clearly, and arguing a point of view in front of an audience and a jury.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="index.html#plus"><span lang="fr">concours d'éloquence de l'INSA (2025, 2026)</span><span lang="en">INSA public speaking competition (2025, 2026)</span></a> · <span lang="fr">Prix Coup de Cœur du jury, La Dépêche (2021)</span><span lang="en">jury's Coup de Cœur award, La Dépêche (2021)</span> · <a href="projets.html#hydrogene"><span lang="fr">étude présentée chez Airbus</span><span lang="en">study presented at Airbus</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Autonomie</span><span lang="en">Autonomy</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Mener un projet seul, de l'idée au résultat publié : apprendre ce qui manque, tester, documenter.</span><span lang="en">Running a project alone, from the idea to a published result: learning what is missing, testing, documenting.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="projets.html#verifai">VerifAI</a> · <a href="projets.html#mini-llm">Mini-LLM</a> · <a href="projets.html#heston"><span lang="fr">modèle de Heston</span><span lang="en">Heston model</span></a></p>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when"><span lang="fr">Engagement</span><span lang="en">Commitment</span></div>
+        <div>
+          <p class="desc"><span lang="fr">Régularité sur la durée et engagement associatif.</span><span lang="en">Consistency over time and volunteer work.</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En pratique</span><span lang="en">In practice</span></span><a href="index.html#plus"><span lang="fr">Cordée de la Réussite, tous les samedis de 2019 à 2023</span><span lang="en">Cordée de la Réussite, every Saturday from 2019 to 2023</span></a> · <a href="index.html#plus"><span lang="fr">bénévolat dans un refuge animalier</span><span lang="en">volunteering at an animal shelter</span></a></p>
+        </div>
+      </div>
+    </div>
+    <a class="back rv" href="index.html">‹ <span lang="fr">Retour à l'accueil</span><span lang="en">Back to home</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marius Rorive</span>
+    <span><a href="https://www.linkedin.com/in/marius-rorive-71a400212/">LinkedIn</a> · <a href="https://github.com/mariusrorive-del">GitHub</a> · <a href="mailto:rorive@insa-toulouse.fr">rorive@insa-toulouse.fr</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.seg button');
+  function set(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
