@@ -91,6 +91,13 @@ details li{margin:4px 0}
 .tour g circle{fill:var(--ink)}
 .tour .start{fill:none;stroke:var(--accent);stroke-width:2}
 .tsp{width:260px;flex:none;margin:0;text-align:center}
+.toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.toc a{padding:7px 15px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:14px;font-weight:500}
+.toc a:hover{text-decoration:none;background:var(--line)}
+.plinks{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:500}
+.pwith{display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:start}
+.item .when .sep{display:none}
+.allp{display:inline-block;margin-top:28px;font-size:17px;font-weight:500}
 .tsp .tour{width:100%;display:block}
 .tsp-read{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;margin-top:6px}
 .tsp-ctrl{display:flex;gap:8px;justify-content:center;margin-top:10px}
@@ -151,6 +158,8 @@ footer a{color:var(--ink-2)}
   .skills{grid-template-columns:1fr 1fr}
   .now .row,.item{grid-template-columns:1fr;gap:4px}
   .item .when br{display:none}
+  .item .when .sep{display:inline}
+  .pwith{grid-template-columns:1fr}
   .item .head h3{font-size:20px}
   .hero{padding-top:64px}
   section.band{padding:64px 22px}
