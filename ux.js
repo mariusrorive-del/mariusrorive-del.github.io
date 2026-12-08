@@ -91,13 +91,13 @@
   function sec(id){return home?'#'+id:'/#'+id}
   var GROUPS={s:['Sections','Sections'],p:['Pages','Pages'],d:['Documents et liens','Documents and links'],a:['Actions','Actions']};
   var items=[
-    {g:'s',i:'§',fr:'Parcours',en:'Timeline',k:'frise',href:sec('parcours')},
-    {g:'s',i:'§',fr:'Projets',en:'Projects',href:sec('projets')},
+    {g:'s',i:'#',fr:'Parcours',en:'Timeline',k:'frise',href:sec('parcours')},
+    {g:'s',i:'#',fr:'Projets',en:'Projects',href:sec('projets')},
     {g:'s',i:'▶',fr:'Démo : le voyageur de commerce',en:'Demo: the travelling salesman',k:'tsp recuit simule annealing',href:sec('tsp')},
-    {g:'s',i:'§',fr:'Compétences',en:'Skills',href:sec('competences')},
-    {g:'s',i:'§',fr:'Expérience',en:'Experience',k:'stages internships airbus dmae',href:sec('experience')},
-    {g:'s',i:'§',fr:'Formation',en:'Education',k:'insa diplome degree',href:sec('formation')},
-    {g:'s',i:'§',fr:'Au-delà des études',en:'Beyond studies',k:'eloquence handball',href:sec('plus')},
+    {g:'s',i:'#',fr:'Compétences',en:'Skills',href:sec('competences')},
+    {g:'s',i:'#',fr:'Expérience',en:'Experience',k:'stages internships airbus dmae',href:sec('experience')},
+    {g:'s',i:'#',fr:'Formation',en:'Education',k:'insa diplome degree',href:sec('formation')},
+    {g:'s',i:'#',fr:'Au-delà des études',en:'Beyond studies',k:'eloquence handball',href:sec('plus')},
     {g:'p',i:'→',fr:'Accueil',en:'Home',href:'/'},
     {g:'p',i:'→',fr:'Stage : ce que je peux vous apporter',en:'Internship: what I can bring you',k:'stage internship',href:'/stage.html'},
     {g:'p',i:'→',fr:'Tous les projets en détail',en:'All projects in detail',href:'/projets.html'},
