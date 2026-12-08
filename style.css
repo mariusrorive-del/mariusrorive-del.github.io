@@ -278,6 +278,41 @@ footer a{color:var(--ink-2)}
 }
 #parcours{padding-top:8px}
 
+/* timeline animation: a line fills up to today and each milestone lights up as it is reached;
+   what lies ahead (the 2028 degree) stays dashed. --now is set by the page script. */
+.frise::before{background:linear-gradient(90deg,var(--line) var(--now,80%),transparent var(--now,80%)),
+  repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.frise::after{content:"";position:absolute;left:0;top:33px;height:2px;width:var(--now,80%);
+  background:var(--accent);transform-origin:left;pointer-events:none}
+.ev .dot::after{content:"";position:absolute;left:-2px;top:-2px;width:12px;height:12px;border-radius:50%;
+  box-shadow:0 0 0 2px var(--accent);opacity:0;pointer-events:none}
+.ev.edu .dot::after{left:-4px;top:-4px}
+.ev:nth-child(1){--i:0}.ev:nth-child(2){--i:1}.ev:nth-child(3){--i:2}.ev:nth-child(4){--i:3}
+.ev:nth-child(5){--i:4}.ev:nth-child(6){--i:5}.ev:nth-child(7){--i:6}
+@media (max-width:820px){
+  .frise::before{background:linear-gradient(180deg,var(--line) calc(var(--now,80%) - 6px),transparent calc(var(--now,80%) - 6px)),
+    repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px)}
+  .frise::after{left:5px;top:6px;width:2px;height:calc(var(--now,80%) - 6px);transform-origin:top}
+}
+@media (prefers-reduced-motion:no-preference){
+  .js .frise.rv{opacity:1;transform:none;transition:none}
+  .js .frise::after{transform:scaleX(0)}
+  .js .frise.in::after{animation:draw-x 1.9s linear var(--t0,0s) both}
+  .js .frise .ev .dot{transform:scale(0)}
+  .js .frise .ev>:not(.dot){opacity:0}
+  .js .frise.in .ev .dot{animation:dot-in .5s cubic-bezier(.34,1.56,.64,1) calc(var(--t0,0s) + .17s + var(--i)*.34s) both}
+  .js .frise.in .ev .dot::after{animation:dot-ping 1s cubic-bezier(.2,.8,.2,1) calc(var(--t0,0s) + .3s + var(--i)*.34s) both}
+  .js .frise.in .ev>:not(.dot){animation:rise .6s cubic-bezier(.2,.8,.2,1) calc(var(--t0,0s) + .25s + var(--i)*.34s) both}
+  @media (max-width:820px){
+    .js .frise::after{transform:scaleY(0)}
+    .js .frise.in::after{animation-name:draw-y}
+  }
+}
+@keyframes draw-x{from{transform:scaleX(0)}to{transform:none}}
+@keyframes draw-y{from{transform:scaleY(0)}to{transform:none}}
+@keyframes dot-in{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes dot-ping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+
 /* math skills tile */
 .sk.math{grid-column:1/-1}
 .sk.math dl{display:grid;grid-template-columns:220px 1fr;gap:10px 24px;font-size:15px}
