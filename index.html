@@ -18,13 +18,13 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f1ea">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0e10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'>MR</text></svg>">
-<link rel="stylesheet" href="style.css?v=28">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23121316'/><text x='27' y='41' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='700' fill='%23f3f1ea' text-anchor='middle' letter-spacing='-1'>MR</text><rect x='47' y='34' width='7' height='7' fill='%23ff4f12'/></svg>">
+<link rel="stylesheet" href="style.css?v=29">
 <script>(function(r){r.classList.add('js');function go(){r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}addEventListener('pagereveal',function(e){if(e.viewTransition)go()});try{if(sessionStorage.getItem('go')){sessionStorage.removeItem('go');r.classList.add('go')}}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -47,6 +47,7 @@
         </div>
       </div>
     </div>
+    <button class="kbar" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="sr" lang="fr">Rechercher sur le site</span><span class="sr" lang="en">Search the site</span><kbd aria-hidden="true">Ctrl K</kbd></button>
     <div class="seg" role="group" aria-label="Langue / Language">
       <button data-set="fr">FR</button><button data-set="en">EN</button>
     </div>
@@ -57,37 +58,52 @@
 <main id="contenu" tabindex="-1">
 
 <header class="hero" id="top">
-  <div class="mono" aria-hidden="true"><span class="mr">MR</span><svg class="ring" viewBox="0 0 130 130"><circle cx="65" cy="65" r="64" pathLength="1"/></svg><span class="ping"></span></div>
-  <h1><span class="w"><span>Marius</span></span> <span class="w"><span>Rorive</span></span></h1>
-<p class="where"><span lang="fr">Élève ingénieur en Mathématiques Appliquées, INSA Toulouse</span><span lang="en">Applied Mathematics engineering student, INSA Toulouse</span></p>
-  <div class="cta">
-    <a class="btn primary" href="https://www.linkedin.com/in/marius-rorive-71a400212/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
-      LinkedIn
-    </a>
-    <a class="btn ghost" href="https://github.com/mariusrorive-del" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
-      GitHub
-    </a>
-    <a class="btn ghost" href="mailto:rorive@insa-toulouse.fr">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      E-mail
-    </a>
-    <a class="btn ghost" lang="fr" href="cv/CV-Marius-Rorive-FR.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-      CV
-    </a>
-    <a class="btn ghost" lang="en" href="cv/CV-Marius-Rorive-EN.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
-      CV
-    </a>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <a class="status" href="stage.html"><span class="live" aria-hidden="true"></span><span lang="fr">Disponible pour un stage · <span class="nw">juin → sept. 2027</span></span><span lang="en">Available for an internship · <span class="nw">June → Sept. 2027</span></span></a>
+      <h1><span class="w"><span>Marius</span></span> <span class="w"><span>Rorive</span></span></h1>
+      <p class="where"><span lang="fr">Élève ingénieur en Mathématiques Appliquées, INSA Toulouse</span><span lang="en">Applied Mathematics engineering student, INSA Toulouse</span></p>
+      <p class="hero-sub"><span lang="fr">4ᵉ année · processus stochastiques · méthodes numériques · calcul haute performance</span><span lang="en">4th year · stochastic processes · numerical methods · high-performance computing</span></p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/marius-rorive-71a400212/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-.9 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn ghost" href="https://github.com/mariusrorive-del" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn ghost" href="mailto:rorive@insa-toulouse.fr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          E-mail
+        </a>
+        <a class="btn ghost" lang="fr" href="cv/CV-Marius-Rorive-FR.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          CV
+        </a>
+        <a class="btn ghost" lang="en" href="cv/CV-Marius-Rorive-EN.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          CV
+        </a>
+      </div>
+    </div>
+    <figure class="sim" id="sim">
+      <div class="sim-bar" aria-hidden="true"><span>fig. 1 — Monte-Carlo</span><span class="sim-live"><span lang="fr">en direct</span><span lang="en">live</span></span></div>
+      <canvas width="700" height="500" aria-hidden="true"></canvas>
+      <figcaption>
+        <span class="sim-txt">
+          <span class="sr"><span lang="fr">Graphique : 48 trajectoires simulées du cours d'une action sur un an, la moyenne et la bande qui contient 90 % des scénarios ; à droite, la répartition des prix finaux obtenue par 20 000 tirages.</span><span lang="en">Chart: 48 simulated paths of a share price over one year, the mean and the band holding 90% of scenarios; on the right, the spread of final prices from 20,000 draws.</span></span>
+          <span><span lang="fr">Call européen · S₀ = K = 100 · σ = 25 % · r = 3 % · T = 1 an</span><span lang="en">European call · S₀ = K = 100 · σ = 25% · r = 3% · T = 1 year</span></span>
+          <span class="sim-out"><span lang="fr">Monte-Carlo</span><span lang="en">Monte Carlo</span> <b data-k="mc">–</b> <span data-k="ci"></span> <span class="nw">· n = <span data-k="n">0</span></span></span>
+          <span class="sim-out">Black–Scholes <b data-k="bs">–</b></span>
+        </span>
+        <button class="sim-re" type="button"><span aria-hidden="true">↻</span> <span lang="fr">Relancer</span><span lang="en">Rerun</span></button>
+      </figcaption>
+    </figure>
   </div>
 </header>
 
-<p class="intro rv">
-  <span lang="fr">4ᵉ année. Domaines : processus stochastiques, méthodes numériques, calcul haute performance.</span>
-  <span lang="en">4th year. Areas: stochastic processes, numerical methods, high-performance computing.</span>
-</p>
+<div class="ticker" aria-hidden="true"><div class="tk-track"><ul class="tk-list"><li><span lang="fr">Calcul stochastique</span><span lang="en">Stochastic calculus</span></li><li><span lang="fr">Monte-Carlo</span><span lang="en">Monte Carlo</span></li><li>Black–Scholes</li><li>Heston</li><li><span lang="fr">Chaînes de Markov</span><span lang="en">Markov chains</span></li><li><span lang="fr">Recuit simulé</span><span lang="en">Simulated annealing</span></li><li><span lang="fr">EDP · différences finies</span><span lang="en">PDE · finite differences</span></li><li><span lang="fr">Optimisation</span><span lang="en">Optimization</span></li><li><span lang="fr">Séries temporelles</span><span lang="en">Time series</span></li><li><span lang="fr">ACP · clustering</span><span lang="en">PCA · clustering</span></li><li>OpenMP · MPI · BLAS</li><li>Python · C++ · R · SQL</li><li>PyTorch · scikit-learn</li><li>Git · GitHub Actions</li></ul><ul class="tk-list"><li><span lang="fr">Calcul stochastique</span><span lang="en">Stochastic calculus</span></li><li><span lang="fr">Monte-Carlo</span><span lang="en">Monte Carlo</span></li><li>Black–Scholes</li><li>Heston</li><li><span lang="fr">Chaînes de Markov</span><span lang="en">Markov chains</span></li><li><span lang="fr">Recuit simulé</span><span lang="en">Simulated annealing</span></li><li><span lang="fr">EDP · différences finies</span><span lang="en">PDE · finite differences</span></li><li><span lang="fr">Optimisation</span><span lang="en">Optimization</span></li><li><span lang="fr">Séries temporelles</span><span lang="en">Time series</span></li><li><span lang="fr">ACP · clustering</span><span lang="en">PCA · clustering</span></li><li>OpenMP · MPI · BLAS</li><li>Python · C++ · R · SQL</li><li>PyTorch · scikit-learn</li><li>Git · GitHub Actions</li></ul></div></div>
 
 <section class="band" id="parcours">
   <div class="wrap">
@@ -132,7 +148,6 @@
 
       <article class="card alt-bg feature rv">
         <div class="ftext">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="17" cy="18" r="2"/><circle cx="6" cy="17" r="2"/><path d="M7 6.5l10-1.2M18.6 7l-1.2 9M15 18H8M5.5 15V8"/></svg></div>
         <div class="kicker"><span lang="fr">INSA Toulouse · Bureau d'études</span><span lang="en">INSA Toulouse · Research project</span></div>
         <h3><span lang="fr">Le voyageur de commerce, par recuit simulé</span><span lang="en">The travelling salesman, by simulated annealing</span></h3>
         <p><span lang="fr">Trouver le plus court circuit qui passe par toutes les villes, avec une chaîne de Markov qu'on « refroidit » peu à peu : elle explore d'abord, puis se fige sur un très bon circuit.</span><span lang="en">Finding the shortest tour through every city with a Markov chain that is slowly "cooled": it explores first, then settles on a very good tour.</span></p>
@@ -154,21 +169,23 @@
         </figure>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg></div>
-        <div class="kicker"><span lang="fr">Finance quantitative</span><span lang="en">Quantitative finance</span></div>
-        <h3><span lang="fr">Pricing de produits dérivés</span><span lang="en">Derivatives pricing</span></h3>
-        <p><span lang="fr">Des produits financiers aux modèles de prix : du modèle binomial à Black–Scholes et Heston, avec simulation en Python.</span><span lang="en">From financial products to pricing models: from the binomial model to Black–Scholes and Heston, with simulation in Python.</span></p>
-        <details><summary><span lang="fr">En savoir plus</span><span lang="en">Read more</span></summary>
-          <ul lang="fr"><li>Produits : actions, obligations, options, futures, swaps ; volatilité et taux directeurs</li><li>Temps discret : modèle de Cox–Ross–Rubinstein, absence d'arbitrage, probabilité risque-neutre</li><li>Temps continu : mouvement brownien, calcul d'Itô, Black–Scholes comme limite du modèle binomial</li><li>Modèle de Heston à volatilité stochastique, simulé par schéma d'Euler</li><li>Options exotiques : asiatiques, spread, dérivés sur la volatilité</li><li>Avec Meryem Es-Serghini et Lobna Kadire</li></ul>
-          <ul lang="en"><li>Products: stocks, bonds, options, futures, swaps; volatility and policy rates</li><li>Discrete time: Cox–Ross–Rubinstein model, no-arbitrage, risk-neutral probability</li><li>Continuous time: Brownian motion, Itô calculus, Black–Scholes as the limit of the binomial model</li><li>Heston stochastic volatility model, simulated with an Euler scheme</li><li>Exotic options: Asian, spread, volatility derivatives</li><li>With Meryem Es-Serghini and Lobna Kadire</li></ul>
-        </details>
-        <a class="more" lang="fr" href="synthese-finance.pdf" target="_blank" rel="noopener">Lire la synthèse (PDF, 5 pages) →</a><a class="more" lang="en" href="synthese-finance-en.pdf" target="_blank" rel="noopener">Read the summary (PDF, 5 pages) →</a>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Cox–Ross–Rubinstein</span><span class="chip">Black–Scholes</span><span class="chip">Heston</span><span class="chip">Monte-Carlo</span></div>
+      <article class="card alt-bg s4 rv">
+        <div class="ftext">
+          <div class="kicker"><span lang="fr">Finance quantitative</span><span lang="en">Quantitative finance</span></div>
+          <h3><span lang="fr">Pricing de produits dérivés</span><span lang="en">Derivatives pricing</span></h3>
+          <p><span lang="fr">Des produits financiers aux modèles de prix : du modèle binomial à Black–Scholes et Heston, avec simulation en Python.</span><span lang="en">From financial products to pricing models: from the binomial model to Black–Scholes and Heston, with simulation in Python.</span></p>
+          <details><summary><span lang="fr">En savoir plus</span><span lang="en">Read more</span></summary>
+            <ul lang="fr"><li>Produits : actions, obligations, options, futures, swaps ; volatilité et taux directeurs</li><li>Temps discret : modèle de Cox–Ross–Rubinstein, absence d'arbitrage, probabilité risque-neutre</li><li>Temps continu : mouvement brownien, calcul d'Itô, Black–Scholes comme limite du modèle binomial</li><li>Modèle de Heston à volatilité stochastique, simulé par schéma d'Euler</li><li>Options exotiques : asiatiques, spread, dérivés sur la volatilité</li><li>Avec Meryem Es-Serghini et Lobna Kadire</li></ul>
+            <ul lang="en"><li>Products: stocks, bonds, options, futures, swaps; volatility and policy rates</li><li>Discrete time: Cox–Ross–Rubinstein model, no-arbitrage, risk-neutral probability</li><li>Continuous time: Brownian motion, Itô calculus, Black–Scholes as the limit of the binomial model</li><li>Heston stochastic volatility model, simulated with an Euler scheme</li><li>Exotic options: Asian, spread, volatility derivatives</li><li>With Meryem Es-Serghini and Lobna Kadire</li></ul>
+          </details>
+          <a class="more" lang="fr" href="synthese-finance.pdf" target="_blank" rel="noopener">Lire la synthèse (PDF, 5 pages) →</a><a class="more" lang="en" href="synthese-finance-en.pdf" target="_blank" rel="noopener">Read the summary (PDF, 5 pages) →</a>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Cox–Ross–Rubinstein</span><span class="chip">Black–Scholes</span><span class="chip">Heston</span><span class="chip">Monte-Carlo</span></div>
+        </div>
+        <svg class="fig" viewBox="0 0 300 200" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="dash lt" d="M6 100H266"/><text x="273" y="103.5">K</text><text x="6" y="14">max(S − K, 0)</text><path class="lt" d="M14 100L64 83M14 100L64 117M64 83L114 66M64 83L114 100M64 117L114 100M64 117L114 134M114 66L164 49M114 66L164 83M114 100L164 83M114 100L164 117M114 134L164 117M114 134L164 151M164 49L214 32M164 49L214 66M164 83L214 66M164 83L214 100M164 117L214 100M164 117L214 134M164 151L214 134M164 151L214 168M214 32L264 15M214 32L264 49M214 66L264 49M214 66L264 83M214 100L264 83M214 100L264 117M214 134L264 117M214 134L264 151M214 168L264 151M214 168L264 185"/><path class="a" d="M14 100L64 83L114 66L164 83L214 66L264 83"/><circle class="bg" cx="14" cy="100" r="3"/><circle class="bg" cx="64" cy="83" r="3"/><circle class="bg" cx="64" cy="117" r="3"/><circle class="bg" cx="114" cy="66" r="3"/><circle class="bg" cx="114" cy="100" r="3"/><circle class="bg" cx="114" cy="134" r="3"/><circle class="bg" cx="164" cy="49" r="3"/><circle class="bg" cx="164" cy="83" r="3"/><circle class="bg" cx="164" cy="117" r="3"/><circle class="bg" cx="164" cy="151" r="3"/><circle class="bg" cx="214" cy="32" r="3"/><circle class="bg" cx="214" cy="66" r="3"/><circle class="bg" cx="214" cy="100" r="3"/><circle class="bg" cx="214" cy="134" r="3"/><circle class="bg" cx="214" cy="168" r="3"/><circle class="bg" cx="264" cy="15" r="3"/><circle class="bg" cx="264" cy="49" r="3"/><circle class="bg" cx="264" cy="83" r="3"/><circle class="bg" cx="264" cy="117" r="3"/><circle class="bg" cx="264" cy="151" r="3"/><circle class="bg" cx="264" cy="185" r="3"/><circle class="af" cx="14" cy="100" r="3.6"/><circle class="af" cx="64" cy="83" r="3.6"/><circle class="af" cx="114" cy="66" r="3.6"/><circle class="af" cx="164" cy="83" r="3.6"/><circle class="af" cx="214" cy="66" r="3.6"/><circle class="af" cx="264" cy="83" r="3.6"/><text class="at" x="273" y="18.5">161</text><text class="at" x="273" y="52.5">133</text><text class="at" x="273" y="86.5">110</text><text x="273" y="120.5">91</text><text x="273" y="154.5">75</text><text x="273" y="188.5">62</text><text x="14" y="88" text-anchor="middle">S₀</text></svg>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="lt" d="M24 8V96H288"/><text x="30" y="14">σ</text><text x="288" y="108" text-anchor="end">K / S</text><path class="dash" d="M36 38.0L44 42.9L52 47.3L60 51.2L68 54.8L76 58.1L84 61.0L92 63.6L100 66.0L108 68.1L116 70.1L124 71.8L132 73.4L140 74.8L148 76.1L156 77.3L164 78.3L172 79.3L180 80.1L188 80.9L196 81.6L204 82.2L212 82.8L220 83.3L228 83.7L236 84.2L244 84.5L252 84.9L260 85.2L268 85.4L276 85.7L284 85.9L284 85.9"/><path class="a" d="M36 43.4L44 47.7L52 51.7L60 55.5L68 59.0L76 62.2L84 65.2L92 67.9L100 70.3L108 72.4L116 74.3L124 75.9L132 77.3L140 78.4L148 79.2L156 79.7L164 80.0L172 80.0L180 79.7L188 79.2L196 78.4L204 77.3L212 75.9L220 74.3L228 72.4L236 70.3L244 67.9L252 65.2L260 62.2L268 59.0L276 55.5L284 51.7L284 51.7"/><circle class="af" cx="56" cy="55.3" r="2.6"/><circle class="af" cx="92" cy="66.1" r="2.6"/><circle class="af" cx="128" cy="77.9" r="2.6"/><circle class="af" cx="168" cy="78.5" r="2.6"/><circle class="af" cx="204" cy="79.0" r="2.6"/><circle class="af" cx="240" cy="67.8" r="2.6"/><circle class="af" cx="272" cy="58.7" r="2.6"/><text x="46" y="30">ρ &lt; 0</text><text x="228" y="50">ρ = 0</text></svg>
         <div class="kicker"><span lang="fr">Projet personnel</span><span lang="en">Personal project</span></div>
         <h3><span lang="fr">Modèle de Heston</span><span lang="en">Heston model</span></h3>
         <p><span lang="fr">Un notebook Python sur la volatilité stochastique : simulation, prix d'un call par deux méthodes, smile de volatilité.</span><span lang="en">A Python notebook on stochastic volatility: simulation, call price by two methods, volatility smile.</span></p>
@@ -180,8 +197,8 @@
         <div class="chips"><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">Monte-Carlo</span><span class="chip">Fourier</span></div>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="lt" d="M18 11V99M40 11V99M62 11V99M84 11V99M106 11V99M128 11V99M150 11V99M172 11V99M194 11V99M216 11V99M238 11V99M260 11V99M282 11V99M18 11H282M18 33H282M18 55H282M18 77H282M18 99H282"/><rect class="wl" x="84" y="11" width="22" height="22"/><rect class="wl" x="84" y="33" width="22" height="22"/><rect class="wl" x="172" y="55" width="22" height="22"/><rect class="wl" x="172" y="77" width="22" height="22"/><rect class="wl" x="216" y="11" width="22" height="22"/><rect class="wl" x="128" y="77" width="22" height="22"/><rect class="wl" x="40" y="33" width="22" height="22"/><path class="a dash" d="M29 88L51 88L73 88L73 66L95 66L117 66L139 66L139 44L161 44L183 44L205 44L227 44L249 44L249 22L271 22"/><circle class="nf" cx="161" cy="88" r="4.5"/><circle class="nf" cx="227" cy="66" r="4.5"/><rect class="af" x="23" y="82" width="12" height="12"/><polygon class="a" points="271.0,15.0 272.8,19.6 277.7,19.8 273.9,22.9 275.1,27.7 271.0,25.0 266.9,27.7 268.1,22.9 264.3,19.8 269.2,19.6"/></svg>
         <div class="kicker"><span lang="fr">INSA Toulouse · Projet de groupe</span><span lang="en">INSA Toulouse · Group project</span></div>
         <h3>Gridworld</h3>
         <p><span lang="fr">Un jeu sur grille en Python, développé à sept avec Git et GitHub : pull requests, revue de code, tests et intégration continue. Un projet qui montre ma capacité à travailler en équipe.</span><span lang="en">A grid game in Python, built by a team of seven with Git and GitHub: pull requests, code review, tests and continuous integration. A project that shows my ability to work in a team.</span></p>
@@ -193,8 +210,8 @@
         <div class="chips"><span class="chip">Python</span><span class="chip">Pygame</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span><span class="chip">Ollama</span></div>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect x="8" y="12" width="76" height="76"/><path class="lt" d="M27 12V88M8 31H84M46 12V88M8 50H84M65 12V88M8 69H84"/><rect x="108" y="12" width="76" height="76"/><path class="lt" d="M127 12V88M108 31H184M146 12V88M108 50H184M165 12V88M108 69H184"/><rect x="212" y="12" width="76" height="76"/><path class="lt" d="M231 12V88M212 31H288M250 12V88M212 50H288M269 12V88M212 69H288"/><rect class="hl" x="8" y="31" width="76" height="19"/><rect class="hl" x="146" y="12" width="19" height="76"/><rect class="af" x="250" y="31" width="19" height="19"/><text class="lg" x="96" y="55" text-anchor="middle">×</text><text class="lg" x="198" y="55" text-anchor="middle">=</text><text x="46" y="106" text-anchor="middle">A</text><text x="146" y="106" text-anchor="middle">B</text><text x="250" y="106" text-anchor="middle">C</text></svg>
         <div class="kicker"><span lang="fr">Calcul scientifique</span><span lang="en">Scientific computing</span></div>
         <h3><span lang="fr">Algèbre linéaire haute performance</span><span lang="en">High-performance linear algebra</span></h3>
         <p><span lang="fr">Faire tourner l'algèbre linéaire dense plus vite, en parallélisant et en respectant la mémoire cache.</span><span lang="en">Making dense linear algebra run faster, through parallelism and cache-aware code.</span></p>
@@ -205,8 +222,8 @@
         <div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">OpenMP</span><span class="chip">BLAS</span></div>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><text x="8" y="14">k = 3</text><ellipse class="dash lt" cx="70" cy="70" rx="34" ry="22"/><circle class="bg" cx="66.7" cy="74.6" r="3"/><circle class="bg" cx="67.1" cy="67.2" r="3"/><circle class="bg" cx="57.9" cy="68.1" r="3"/><circle class="bg" cx="84.5" cy="73.8" r="3"/><circle class="bg" cx="83.5" cy="72.2" r="3"/><circle class="bg" cx="75.1" cy="71.7" r="3"/><circle class="bg" cx="48.3" cy="77.7" r="3"/><circle class="bg" cx="76.6" cy="74.5" r="3"/><circle class="bg" cx="48.0" cy="54.3" r="3"/><circle class="bg" cx="58.4" cy="65.8" r="3"/><path class="ink" d="M65 70H75M70 65V75"/><ellipse class="dash lt" cx="150" cy="42" rx="36" ry="21"/><circle class="af" cx="154.3" cy="41.6" r="3"/><circle class="af" cx="157.3" cy="36.9" r="3"/><circle class="af" cx="154.3" cy="45.2" r="3"/><circle class="af" cx="140.7" cy="55.7" r="3"/><circle class="af" cx="157.8" cy="51.6" r="3"/><circle class="af" cx="141.3" cy="36.1" r="3"/><circle class="af" cx="145.2" cy="41.1" r="3"/><circle class="af" cx="158.8" cy="44.0" r="3"/><circle class="af" cx="143.7" cy="34.3" r="3"/><circle class="af" cx="142.7" cy="51.8" r="3"/><path class="ink" d="M145 42H155M150 37V47"/><ellipse class="dash lt" cx="230" cy="72" rx="38" ry="23"/><rect class="bg" x="215.4" y="71.7" width="5" height="5"/><rect class="bg" x="233.9" y="56.1" width="5" height="5"/><rect class="bg" x="228.2" y="81.3" width="5" height="5"/><rect class="bg" x="225.9" y="62.1" width="5" height="5"/><rect class="bg" x="235.0" y="68.9" width="5" height="5"/><rect class="bg" x="205.5" y="77.0" width="5" height="5"/><rect class="bg" x="237.5" y="78.0" width="5" height="5"/><rect class="bg" x="249.1" y="72.8" width="5" height="5"/><rect class="bg" x="229.3" y="57.8" width="5" height="5"/><rect class="bg" x="236.7" y="64.0" width="5" height="5"/><path class="ink" d="M225 72H235M230 67V77"/></svg>
         <div class="kicker"><span lang="fr">Statistique</span><span lang="en">Statistics</span></div>
         <h3><span lang="fr">Analyse de données</span><span lang="en">Data analysis</span></h3>
         <p><span lang="fr">Les profils des adhérents d'une salle de sport : 973 membres, statistiques descriptives, ACP et classification, en R.</span><span lang="en">Member profiles in a gym: 973 members, descriptive statistics, PCA and clustering, in R.</span></p>
@@ -218,23 +235,23 @@
         <div class="chips"><span class="chip">R</span><span class="chip">FactoMineR</span><span class="chip"><span lang="fr">ACP</span><span lang="en">PCA</span></span><span class="chip">Clustering</span></div>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect class="bg" x="12" y="16" width="78" height="78" rx="3"/><rect class="hd" x="12" y="16" width="78" height="16" rx="3"/><path class="lt" d="M28 42h34M28 53h46M28 64h28M28 75h40M28 86h30"/><rect class="af" x="18" y="39.5" width="5" height="5"/><rect class="bg" x="112" y="34" width="78" height="62" rx="3"/><rect class="hd" x="112" y="34" width="78" height="16" rx="3"/><path class="lt" d="M128 60h38M128 71h30M128 82h44"/><rect class="af" x="118" y="57.5" width="5" height="5"/><rect class="bg" x="212" y="10" width="78" height="70" rx="3"/><rect class="hd" x="212" y="10" width="78" height="16" rx="3"/><path class="lt" d="M228 36h32M228 47h44M228 58h26M228 69h38"/><rect class="af" x="218" y="33.5" width="5" height="5"/><path class="a" d="M90 53H101V60H112M106 60L112 55.5M106 60L112 64.5M95 49V57"/><path d="M190 71H201V47H212M206 47L212 42.5M206 47L212 51.5M195 67V75"/></svg>
         <div class="kicker"><span lang="fr">Projet personnel · Web &amp; données</span><span lang="en">Personal project · Web &amp; data</span></div>
         <h3><span lang="fr">Base de données et site web</span><span lang="en">Database and web app</span></h3>
         <p><span lang="fr">Une base relationnelle à contraintes complexes, et le site qui va avec, codé en Django et en PHP, de la conception à la mise en ligne.</span><span lang="en">A relational database with complex constraints, and the site on top of it, coded in Django and PHP, from design to hosting.</span></p>
         <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Django</span><span class="chip">PHP</span><span class="chip">SQL</span><span class="chip">SEO</span></div>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v3M10 16h4l-1 5h-2z"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="lt" d="M24 8V96H288"/><text x="14" y="14" text-anchor="middle">z</text><text x="288" y="108" text-anchor="end">t</text><path class="dash lt" d="M24 62H288"/><text x="30" y="57">tropopause</text><path class="a" d="M26 95Q108 61 186 20C196 26 206 52 222 70S258 93 284 95"/><path class="a" d="M186 13V27M179 20H193M181 15L191 25M191 15L181 25"/></svg>
         <div class="kicker"><span lang="fr">Recherche · CNRS</span><span lang="en">Research · CNRS</span></div>
         <h3><span lang="fr">Ballon-sonde</span><span lang="en">Weather balloon</span></h3>
         <p><span lang="fr">Une expérience de ballon stratosphérique menée avec le CNRS.</span><span lang="en">A stratospheric balloon experiment run with CNRS.</span></p>
       </article>
 
-      <article class="card alt-bg rv">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M10.5 21l1.5-6 7-3.5a1.8 1.8 0 0 0-1.6-3.2L10.5 12 5 9.5 3.5 10.5 7.5 14l-3 1.5-1.5-.5-1 1 3 2 2 3 1-1-.5-1.5 1.5-3"/></svg></div>
+      <article class="card alt-bg s2 rv">
+        <svg class="fig" viewBox="0 0 300 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><ellipse class="dash lt" cx="150" cy="55" rx="88" ry="34"/><path class="a" d="M139 55H161"/><circle class="bg" cx="122" cy="55" r="17"/><circle class="bg" cx="178" cy="55" r="17"/><text class="lg" x="122" y="59.5" text-anchor="middle">H</text><text class="lg" x="178" y="59.5" text-anchor="middle">H</text><circle class="af" cx="226.2" cy="38" r="3.5"/><circle class="nf" cx="73.8" cy="72" r="3"/><text x="150" y="34" text-anchor="middle">74 pm</text><text x="292" y="106" text-anchor="end">LH₂ · −253 °C</text></svg>
         <div class="kicker"><span lang="fr">Étude technique · Airbus</span><span lang="en">Technical study · Airbus</span></div>
         <h3><span lang="fr">L'hydrogène dans l'aviation</span><span lang="en">Hydrogen in aviation</span></h3>
         <p><span lang="fr">Comment intégrer l'hydrogène dans les avions de ligne : étude rédigée et présentée.</span><span lang="en">How hydrogen could be integrated into airliners: a study written and presented.</span></p>
@@ -413,7 +430,7 @@
         <p><span lang="fr">Lauréat du Prix Coup de Cœur du jury.</span><span lang="en">Winner of the jury's Coup de Cœur award.</span></p>
       </div>
       <div class="tile rv">
-        <div class="big">4 <span style="font-size:20px;font-weight:600"><span lang="fr">ans</span><span lang="en">years</span></span></div>
+        <div class="big">4 <small><span lang="fr">ans</span><span lang="en">years</span></small></div>
         <h4>Cordée de la Réussite O'Talents</h4>
         <p><span lang="fr">Participation au programme de tutorat, tous les samedis matin, de 2019 à 2023.</span><span lang="en">Took part in the tutoring programme every Saturday morning, 2019 to 2023.</span></p>
       </div>
@@ -423,7 +440,7 @@
         <p><span lang="fr">Quelques heures de bénévolat dans un refuge pour animaux.</span><span lang="en">A few hours of volunteer work at an animal shelter.</span></p>
       </div>
       <div class="tile wide rv">
-        <div class="big">10 <span style="font-size:20px;font-weight:600"><span lang="fr">ans</span><span lang="en">years</span></span></div>
+        <div class="big">10 <small><span lang="fr">ans</span><span lang="en">years</span></small></div>
         <div>
           <h4>Handball</h4>
           <p><span lang="fr">Une dizaine d'années de pratique d'un sport collectif, et une formation d'arbitrage.</span><span lang="en">About ten years of playing a team sport, and refereeing training.</span></p>
@@ -464,7 +481,7 @@
     fr.style.setProperty('--now',(v?a.top+a.height/2-r.top+.25*(b.top-a.top):a.left+a.width/2-r.left+.25*(b.left-a.left))+'px');
   }
   if(fr){now();addEventListener('resize',now);addEventListener('load',now);if(document.fonts)document.fonts.ready.then(now)}
-  // the timeline must be seen: once the profile has fully appeared, the page glides slowly down until the
+  // the timeline must be seen: once the opening screen and its figure have appeared, the page glides slowly down until the
   // timeline sits in the middle of the screen, and the timeline draws itself as the page comes to rest.
   // The visitor stays in control: a wheel, a touch, a key or a click stops the glide at once.
   var hold=false,pending=false,gliding=false;
@@ -494,7 +511,7 @@
         if(p<1)requestAnimationFrame(step);else stop();
       });
     };
-    setTimeout(glide,Math.max(0,2000-performance.now()));
+    setTimeout(glide,Math.max(0,2600-performance.now()));
   }
   // browsers without page transitions: the page fades out before the next one loads
   if(!('onpagereveal' in window)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -519,7 +536,8 @@
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script src="sim.js" defer></script>
 <script src="tsp.js" defer></script>
-<script src="ux.js?v=1" defer></script>
+<script src="ux.js?v=2" defer></script>
 </body>
 </html>
