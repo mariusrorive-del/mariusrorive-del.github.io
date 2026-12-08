@@ -7,9 +7,9 @@
 <meta name="description" content="Ce qui intéresse Marius Rorive dans les grands modèles de langage (LLM) : les maths derrière, la vérification de code, l'optimisation de processus et le calcul haute performance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'>MR</text></svg>">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -51,7 +51,7 @@
     <div class="topics">
 
       <article class="card alt-bg rv">
-        <div class="ic" style="background:linear-gradient(135deg,#0071e3,#42a1ff)"><svg viewBox="0 0 24 24"><path d="M4 18c3-9 5-12 8-12s5 3 8 12"/><circle cx="12" cy="6" r="1.6"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18c3-9 5-12 8-12s5 3 8 12"/><circle cx="12" cy="6" r="1.6"/></svg></div>
         <div class="kicker"><span lang="fr">Fondations</span><span lang="en">Foundations</span></div>
         <h3><span lang="fr">Les maths derrière</span><span lang="en">The maths behind</span></h3>
         <p><span lang="fr">Entraîner un modèle, c'est minimiser une fonction de perte avec une descente de gradient stochastique. Prédire, c'est manipuler des lois de probabilité. Ce sont les outils de ma formation, appliqués à une autre échelle.</span><span lang="en">Training a model means minimizing a loss with stochastic gradient descent. Predicting means handling probability distributions. These are the tools of my degree, applied at a different scale.</span></p>
@@ -59,7 +59,7 @@
       </article>
 
       <article class="card alt-bg rv">
-        <div class="ic" style="background:linear-gradient(135deg,#5e5ce6,#8e8cff)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
         <div class="kicker"><span lang="fr">Langage</span><span lang="en">Language</span></div>
         <h3><span lang="fr">Les grands modèles de langage</span><span lang="en">Large language models</span></h3>
         <p><span lang="fr">Un LLM prédit le mot suivant, rien de plus, et pourtant il sait résumer, traduire ou écrire du code. Je m'intéresse à l'architecture transformer et au mécanisme d'attention, mais aussi à leurs limites : erreurs sûres d'elles, et comment les évaluer.</span><span lang="en">An LLM predicts the next word, nothing more, and yet it can summarize, translate or write code. I'm interested in the transformer architecture and attention, and in their limits: confident mistakes, and how to evaluate them.</span></p>
@@ -67,7 +67,7 @@
       </article>
 
       <article class="card alt-bg rv">
-        <div class="ic" style="background:linear-gradient(135deg,#34c759,#6fdc8c)"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M10 13l2 2 3-5"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M10 13l2 2 3-5"/></svg></div>
         <div class="kicker"><span lang="fr">Fiabilité</span><span lang="en">Reliability</span></div>
         <h3><span lang="fr">Des LLM pour vérifier du code</span><span lang="en">LLMs to verify code</span></h3>
         <p><span lang="fr">Un modèle peut proposer du code, mais pas le garantir. L'idée qui me plaît : laisser le modèle proposer, et confier la preuve à des outils de vérification formelle (comme les solveurs SMT). C'est le cœur de <a href="#verifai">VerifAI</a>, le projet que je porte.</span><span lang="en">A model can propose code, but not guarantee it. The idea I like: let the model propose, and leave the proof to formal verification tools (such as SMT solvers). That is the heart of <a href="#verifai">VerifAI</a>, the project I lead.</span></p>
@@ -75,7 +75,7 @@
       </article>
 
       <article class="card alt-bg rv">
-        <div class="ic" style="background:linear-gradient(135deg,#ff9f0a,#ffc457)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div>
         <div class="kicker"><span lang="fr">Applications</span><span lang="en">Applications</span></div>
         <h3><span lang="fr">L'optimisation de processus</span><span lang="en">Process optimization</span></h3>
         <p><span lang="fr">Planifier une tournée, organiser des achats, réduire des délais : ce sont des problèmes d'optimisation, souvent trop gros pour être résolus exactement. Combiner modèles d'apprentissage et méthodes comme le recuit simulé permet de trouver de très bonnes solutions en un temps raisonnable.</span><span lang="en">Planning a route, organizing purchasing, cutting delays: these are optimization problems, often too big to solve exactly. Combining machine learning models with methods like simulated annealing finds very good solutions in reasonable time.</span></p>
@@ -83,7 +83,7 @@
       </article>
 
       <article class="card alt-bg wide rv">
-        <div class="ic" style="background:linear-gradient(135deg,#1d1d1f,#5a5a5f)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1.5V4M15 1.5V4M9 20v2.5M15 20v2.5M1.5 9H4M1.5 15H4M20 9h2.5M20 15h2.5"/></svg></div>
         <div class="kicker"><span lang="fr">Courte présentation</span><span lang="en">In short</span></div>
         <h3><span lang="fr">HPC et LLM</span><span lang="en">HPC and LLMs</span></h3>
         <p><span lang="fr">Entraîner ou faire tourner un modèle, c'est d'abord multiplier des matrices, des milliards de fois. Les performances se jouent sur le parallélisme, la mémoire cache et des bibliothèques comme BLAS : exactement le terrain du calcul haute performance (HPC). C'est là que mon travail en OpenMP et en algèbre linéaire dense rejoint les LLM.</span><span lang="en">Training or running a model is first of all multiplying matrices, billions of times. Performance comes down to parallelism, cache memory and libraries like BLAS: exactly the ground of high-performance computing (HPC). That is where my work with OpenMP and dense linear algebra meets LLMs.</span></p>
