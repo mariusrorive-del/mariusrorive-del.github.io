@@ -322,7 +322,7 @@ footer a{color:var(--ink-2)}
 
 /* opening animation on the profile: a soft glow, the initials coming into focus, a ring drawn
    around them with one fading wave, the name rising word by word, then the title and the buttons */
-.hero{position:relative;isolation:isolate}
+.hero{position:relative;isolation:isolate;z-index:2}
 .hero::before{content:"";position:absolute;z-index:-1;left:50%;top:10px;width:min(620px,100%);height:440px;
   transform:translateX(-50%);pointer-events:none;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 13%,transparent),transparent)}
@@ -349,6 +349,7 @@ footer a{color:var(--ink-2)}
   .js .hero .cta>a:nth-child(2){animation-delay:1.03s}
   .js .hero .cta>a:nth-child(3){animation-delay:1.11s}
   .js .hero .cta>a:nth-child(n+4){animation-delay:1.19s}
+  .js .hero .cta>.cvm{animation:rise .7s cubic-bezier(.2,.8,.2,1) 1.19s both}
 }
 @keyframes glow{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 @keyframes mono-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
@@ -358,3 +359,10 @@ footer a{color:var(--ink-2)}
 @keyframes mask-up{from{transform:translateY(110%)}to{transform:none}}
 @keyframes sharpen{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* CV menu in the hero: one button, three CVs (general, finance, data) */
+.cvm{position:relative;margin:0}
+.cvm summary.btn{color:var(--accent-ink);font-size:15px;gap:8px}
+.cvm summary.btn::after{font-size:15px;margin-left:2px}
+.cvm .dd-m{display:block;top:calc(100% + 8px);left:50%;right:auto;transform:translateX(-50%);text-align:left;z-index:20}
+@media (max-width:820px){.cvm .dd-m{left:auto;right:0;transform:none}}
