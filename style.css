@@ -285,17 +285,41 @@ footer a{color:var(--ink-2)}
 .sk.math dd{color:var(--ink-2)}
 @media (max-width:820px){.sk.math dl{grid-template-columns:1fr;gap:2px}.sk.math dd{margin-bottom:10px}}
 
-/* opening animation on the profile: monogram, a ring drawn around it, then name, title and buttons */
+/* opening animation on the profile: a soft glow, the initials coming into focus, a ring drawn
+   around them with one fading wave, the name rising word by word, then the title and the buttons */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:10px;width:min(620px,100%);height:440px;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 13%,transparent),transparent)}
 .mono{position:relative}
+.mono .mr{display:block}
 .mono .ring{position:absolute;left:-9px;top:-9px;width:130px;height:130px;transform:rotate(-90deg);pointer-events:none;overflow:visible}
 .mono .ring circle{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;opacity:.55}
+.mono .ping{position:absolute;left:-9px;top:-9px;width:130px;height:130px;border-radius:50%;
+  box-shadow:0 0 0 1.5px var(--accent);opacity:0;pointer-events:none}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .1em;margin:-.04em 0 -.1em}
+.hero h1 .w>span{display:inline-block}
 @media (prefers-reduced-motion:no-preference){
-  .js .hero .mono{animation:mono-in .9s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero::before{animation:glow 1.8s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero .mono{animation:mono-in 1s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero .mono .mr{animation:focus 1s cubic-bezier(.2,.8,.2,1) .15s both}
   .js .hero .mono .ring circle{stroke-dasharray:1;animation:ring-draw 1.3s cubic-bezier(.65,0,.35,1) .3s both}
-  .js .hero h1{animation:rise .8s cubic-bezier(.2,.8,.2,1) .45s both}
-  .js .hero .where{animation:rise .8s cubic-bezier(.2,.8,.2,1) .6s both}
-  .js .hero .cta{animation:rise .8s cubic-bezier(.2,.8,.2,1) .75s both}
+  .js .hero .mono .ping{animation:ping 1.5s cubic-bezier(.2,.8,.2,1) 1.5s both}
+  .js .hero h1 .w>span{animation:mask-up .9s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero h1 .w:nth-child(1)>span{animation-delay:.45s}
+  .js .hero h1 .w:nth-child(2)>span{animation-delay:.56s}
+  .js .hero .where{animation:sharpen .9s cubic-bezier(.2,.8,.2,1) .8s both}
+  .js .hero .cta>a{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+  .js .hero .cta>a:nth-child(1){animation-delay:.95s}
+  .js .hero .cta>a:nth-child(2){animation-delay:1.03s}
+  .js .hero .cta>a:nth-child(3){animation-delay:1.11s}
+  .js .hero .cta>a:nth-child(n+4){animation-delay:1.19s}
 }
+@keyframes glow{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 @keyframes mono-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes focus{from{opacity:0;transform:scale(1.25);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes ring-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ping{0%{opacity:0;transform:scale(1)}12%{opacity:.45}100%{opacity:0;transform:scale(1.6)}}
+@keyframes mask-up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes sharpen{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
