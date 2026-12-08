@@ -145,6 +145,9 @@ a.sk:hover h4::after,a.sk:focus-visible h4::after{opacity:1}
 .tile .big{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}
 .tile h4{font-size:19px;font-weight:600;margin:14px 0 6px;letter-spacing:-.015em}
 .tile p{color:var(--ink-2);font-size:15px}
+.tile.wide{grid-column:1/-1;display:flex;align-items:center;gap:32px}
+.tile.wide .big{flex:none;min-width:150px}
+.tile.wide h4{margin-top:0}
 
 footer{padding:40px 22px 56px;color:var(--ink-3);font-size:12px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -159,6 +162,8 @@ footer a{color:var(--ink-2)}
   .links{display:none}
   .seg{margin-left:auto}
   .grid,.tiles{grid-template-columns:1fr}
+  .tile.wide{display:block}
+  .tile.wide h4{margin-top:14px}
   .card.feature{flex-direction:column-reverse;align-items:stretch}
   .tour{width:200px;margin:0 auto}
   .tsp{width:240px;margin:0 auto}
