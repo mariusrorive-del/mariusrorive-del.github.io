@@ -36,11 +36,11 @@ nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:satur
 .brand:hover{text-decoration:none}
 .links{display:flex;margin-left:auto;align-self:stretch;align-items:stretch;gap:2px}
 .links > a,.dd-t{display:flex;align-items:center;padding:0 12px;color:var(--ink-2);font:500 11.5px/1 var(--mono);
-  text-transform:uppercase;letter-spacing:.08em;transition:color .2s,box-shadow .2s}
+  text-transform:uppercase;letter-spacing:.08em;transition:color .2s}
 .dd-t{border:0;background:none;cursor:pointer}
 .links > a:hover,.dd-t:hover,.dd:hover .dd-t,.dd.open .dd-t,.dd:focus-within .dd-t{color:var(--ink);text-decoration:none}
 .links .dd-t.cur{color:var(--accent-ink)}
-@media (min-width:821px){.links > a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}}
+@media (min-width:821px){.links > a.on{color:var(--accent-ink)}}
 .dd{position:relative;display:flex}
 .dd-t::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);opacity:.7}
 .dd-m{display:none;position:absolute;top:100%;right:0;min-width:290px;margin-top:-1px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
@@ -85,12 +85,6 @@ html:not(.js) .kbar{display:none}
   nav.open .dd-m a:hover{background:none}
 }
 
-/* reading progress under the bar (browsers with scroll-driven animations) */
-@supports (animation-timeline:scroll()){
-  nav::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:left;
-    transform:scaleX(0);animation:progress linear both;animation-timeline:scroll(root block);pointer-events:none}
-}
-@keyframes progress{to{transform:scaleX(1)}}
 
 /* ---------- buttons, labels ---------- */
 .cta{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
@@ -263,10 +257,17 @@ a.sk h4::after{content:" →";color:var(--accent);opacity:0;transition:opacity .
 a.sk:hover h4,a.sk:focus-visible h4{color:var(--accent-ink)}
 a.sk:hover h4::after,a.sk:focus-visible h4::after{opacity:1}
 .sk p{color:var(--ink-2);font-size:15px;line-height:1.6}
-.sk.math{grid-column:1/-1}
-.sk.math dl{display:grid;grid-template-columns:220px 1fr;gap:10px 24px;font-size:15px}
-.sk.math dt{font:500 11.5px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
-.sk.math dd{color:var(--ink-2)}
+.sk.dom{grid-column:1/-1;padding:28px}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 28px;margin-top:18px}
+.spec > div{border-top:1px solid var(--line);padding-top:14px}
+.spec dt{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);margin-bottom:12px}
+.spec ul{list-style:none;display:grid;gap:7px}
+.spec li{position:relative;padding-left:15px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.spec li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;background:var(--accent);opacity:.45}
+.spec li small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags li{font:500 12px/1 var(--mono);color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.tags li small{margin-left:5px;font-size:10.5px;color:var(--ink-3)}
 
 /* ---------- beyond ---------- */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -492,8 +493,7 @@ main:focus{outline:none}
   .tiles,.topics{grid-template-columns:1fr}
   .tile.wide{display:block}
   .tile.wide h4{margin-top:16px}
-  .sk.math dl{grid-template-columns:1fr;gap:2px}
-  .sk.math dd{margin-bottom:10px}
+  .sk.dom{padding:24px}
   .steps,.vgrid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
 }
@@ -505,3 +505,11 @@ main:focus{outline:none}
   .card{padding:24px}
 }
 @media (max-width:520px){.skills,.stats{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .sk.dom{padding:20px}
+  .spec{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:14px}
+  .spec dt{font-size:10.5px;letter-spacing:.05em;margin-bottom:8px}
+  .spec li{font-size:13.5px;padding-left:12px}
+  .spec li::before{width:4px;height:4px}
+  .spec li small{font-size:12px}
+}
