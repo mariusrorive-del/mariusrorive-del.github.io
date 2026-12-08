@@ -374,3 +374,8 @@ nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;ba
 @keyframes page-out{to{opacity:0;transform:translateY(-10px)}}
 @keyframes page-in{from{opacity:0;transform:translateY(16px)}}
 @keyframes sweep{0%{opacity:1;transform:scaleX(0)}55%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+
+/* internship page */
+@media (min-width:821px){.steps.four{grid-template-columns:repeat(4,1fr)}}
+.ask{margin-top:36px;font-size:19px;letter-spacing:-.015em}
+.src{margin-top:12px;font-size:14px;color:var(--ink-3)}
