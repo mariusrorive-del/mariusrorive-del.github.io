@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — Marius Rorive</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'>MR</text></svg>">
+<link rel="stylesheet" href="/style.css?v=28">
+<script>(function(r){r.classList.add('js');function go(){r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}addEventListener('pagereveal',function(e){if(e.viewTransition)go()});try{if(sessionStorage.getItem('go')){sessionStorage.removeItem('go');r.classList.add('go')}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="/index.html">Marius Rorive</a>
+    <div class="links" id="nav-links">
+      <a href="/index.html#experience"><span lang="fr">Expérience</span><span lang="en">Experience</span></a>
+      <a href="/index.html#formation"><span lang="fr">Formation</span><span lang="en">Education</span></a>
+      <a href="/index.html#plus"><span lang="fr">Au-delà des études</span><span lang="en">Beyond studies</span></a>
+      <div class="dd">
+        <button class="dd-t" type="button" aria-haspopup="true">Pages</button>
+        <div class="dd-m">
+          <a href="/stage.html"><span class="nm"><span lang="fr">Stage</span><span lang="en">Internship</span></span><span class="ds"><span lang="fr">Ce que je peux vous apporter</span><span lang="en">What I can bring you</span></span></a>
+          <a href="/projets.html"><span class="nm"><span lang="fr">Projets</span><span lang="en">Projects</span></span><span class="ds"><span lang="fr">Chaque projet en détail</span><span lang="en">Every project in detail</span></span></a>
+          <a href="/competences.html"><span class="nm"><span lang="fr">Compétences</span><span lang="en">Skills</span></span><span class="ds"><span lang="fr">Ce que je sais faire, et où</span><span lang="en">What I can do, and where</span></span></a>
+          <a href="/ia.html"><span class="nm">LLM</span><span class="ds"><span lang="fr">Grands modèles de langage</span><span lang="en">Large language models</span></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Langue / Language">
+      <button data-set="fr">FR</button><button data-set="en">EN</button>
+    </div>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="contenu" tabindex="-1">
+<header class="page-hero lost">
+  <p class="eyebrow rv">404</p>
+  <h1 class="rv"><span lang="fr">Page introuvable</span><span lang="en">Page not found</span></h1>
+  <p class="lead rv"><span lang="fr">Cette page n'existe pas, ou plus. Ce que vous cherchez est sans doute ici :</span><span lang="en">This page does not exist, or no longer does. What you are looking for is probably here:</span></p>
+  <div class="cta rv">
+    <a class="btn primary" href="/index.html"><span lang="fr">Accueil</span><span lang="en">Home</span></a>
+    <a class="btn ghost" lang="fr" href="/cv/CV-Marius-Rorive-FR.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="btn ghost" lang="en" href="/cv/CV-Marius-Rorive-EN.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="btn ghost" href="/projets.html"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a class="btn ghost" href="/stage.html"><span lang="fr">Stage</span><span lang="en">Internship</span></a>
+  </div>
+</header>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marius Rorive</span>
+    <span><a href="https://www.linkedin.com/in/marius-rorive-71a400212/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/mariusrorive-del" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:rorive@insa-toulouse.fr">rorive@insa-toulouse.fr</a> · CV <a href="/cv/CV-Marius-Rorive-FR.pdf" target="_blank" rel="noopener">FR</a> / <a href="/cv/CV-Marius-Rorive-EN.pdf" target="_blank" rel="noopener">EN</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btns=document.querySelectorAll('.seg button');
+  function set(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){var on=b.dataset.set===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});try{localStorage.setItem('lang',l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  set(saved||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'));
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
+  var nav=document.querySelector('nav'), mb=nav.querySelector('.menu');
+  function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false')}
+  mb.addEventListener('click',function(e){e.stopPropagation();menu(!nav.classList.contains('open'))});
+  nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){menu(false);a.blur()})});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  // browsers without page transitions: the page fades out before the next one loads
+  if(!('onpagereveal' in window)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]');
+      if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;
+      var u=new URL(a.href,location.href);
+      if(u.origin!==location.origin||u.pathname===location.pathname||!/(\.html|\/)$/.test(u.pathname))return;
+      e.preventDefault();try{sessionStorage.setItem('go','1')}catch(x){}
+      root.classList.add('leaving');setTimeout(function(){location.href=u.href},220);
+    });
+    addEventListener('pageshow',function(e){if(e.persisted)root.classList.remove('leaving')});
+  }
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script src="/ux.js?v=1" defer></script>
+</body>
+</html>

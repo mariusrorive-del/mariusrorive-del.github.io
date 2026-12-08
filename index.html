@@ -5,14 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marius Rorive</title>
 <meta name="description" content="Marius Rorive — élève ingénieur en Mathématiques Appliquées à l'INSA Toulouse. Finance quantitative, calcul scientifique.">
+<link rel="canonical" href="https://mariusrorive-del.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marius Rorive">
+<meta property="og:title" content="Marius Rorive">
+<meta property="og:description" content="Marius Rorive — élève ingénieur en Mathématiques Appliquées à l'INSA Toulouse. Finance quantitative, calcul scientifique.">
+<meta property="og:url" content="https://mariusrorive-del.github.io/">
+<meta property="og:image" content="https://mariusrorive-del.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Marius Rorive, élève ingénieur en mathématiques appliquées à l'INSA Toulouse">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='32' y='42' font-family='Helvetica,Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'>MR</text></svg>">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <script>(function(r){r.classList.add('js');function go(){r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}addEventListener('pagereveal',function(e){if(e.viewTransition)go()});try{if(sessionStorage.getItem('go')){sessionStorage.removeItem('go');r.classList.add('go')}}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
+<a class="skip" href="#contenu"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
 
 <nav>
   <div class="nav-in">
@@ -37,6 +53,8 @@
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
+
+<main id="contenu" tabindex="-1">
 
 <header class="hero" id="top">
   <div class="mono" aria-hidden="true"><span class="mr">MR</span><svg class="ring" viewBox="0 0 130 130"><circle cx="65" cy="65" r="64" pathLength="1"/></svg><span class="ping"></span></div>
@@ -416,6 +434,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <span>© 2026 Marius Rorive</span>
@@ -426,7 +446,7 @@
 <script>
 (function(){
   var root=document.documentElement, btns=document.querySelectorAll('.seg button');
-  function set(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.set===l)});try{localStorage.setItem('lang',l)}catch(e){}}
+  function set(l){root.dataset.lang=l;root.lang=l;btns.forEach(function(b){var on=b.dataset.set===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});try{localStorage.setItem('lang',l)}catch(e){}}
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   set(saved||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en'));
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set)})});
@@ -444,14 +464,37 @@
     fr.style.setProperty('--now',(v?a.top+a.height/2-r.top+.25*(b.top-a.top):a.left+a.width/2-r.left+.25*(b.left-a.left))+'px');
   }
   if(fr){now();addEventListener('resize',now);addEventListener('load',now);if(document.fonts)document.fonts.ready.then(now)}
-  // the timeline must be seen: once the profile has appeared, the page glides down to it as it starts
-  // playing, on every screen size (unless the visitor has already scrolled or used the page)
+  // the timeline must be seen: once the profile has fully appeared, the page glides slowly down until the
+  // timeline sits in the middle of the screen, and the timeline draws itself as the page comes to rest.
+  // The visitor stays in control: a wheel, a touch, a key or a click stops the glide at once.
+  var hold=false,pending=false,gliding=false;
+  function play(t0){fr.style.setProperty('--t0',t0);now();fr.classList.add('in')}
+  function release(){if(!hold)return;hold=false;if(pending)play('0ms')}
+  function stop(){gliding=false;root.style.scrollBehavior='';release()}
   if(fr&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var used=false;['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){used=true},{once:true,passive:true})});
-    setTimeout(function(){
-      if(used||scrollY>0)return;
-      document.getElementById('parcours').scrollIntoView({behavior:'smooth',block:'start'});
-    },Math.max(0,1300-performance.now()));
+    hold=true;
+    var used=false;['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){used=true;stop()},{once:true,passive:true})});
+    var glide=function(){
+      if(!hold)return;
+      if(document.hidden){document.addEventListener('visibilitychange',function v(){if(!document.hidden){document.removeEventListener('visibilitychange',v);setTimeout(glide,700)}});return}
+      if(used||scrollY>0){release();return}
+      var w=fr.parentNode.getBoundingClientRect(),nh=nav.offsetHeight,room=innerHeight-nh;
+      var top=w.height<room-32?nh+(room-w.height)/2:nh+16;
+      var y0=scrollY,d=Math.min(w.top-top,document.documentElement.scrollHeight-innerHeight-y0);
+      if(d<24){release();return}
+      var dur=Math.min(1900,Math.max(1100,700+d*1.4)),t0=null;
+      gliding=true;root.style.scrollBehavior='auto';
+      setTimeout(release,dur+400);
+      requestAnimationFrame(function step(t){
+        if(!gliding)return;
+        if(t0===null)t0=t;
+        var p=Math.min(1,(t-t0)/dur);
+        scrollTo(0,y0+d*(.5-.5*Math.cos(Math.PI*p)));
+        if(p>.75)release();
+        if(p<1)requestAnimationFrame(step);else stop();
+      });
+    };
+    setTimeout(glide,Math.max(0,2000-performance.now()));
   }
   // browsers without page transitions: the page fades out before the next one loads
   if(!('onpagereveal' in window)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -467,10 +510,16 @@
   }
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target===fr){now();}if(e.target===fr){fr.style.setProperty('--t0',Math.max(0,1300-performance.now())+'ms')}e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    io.unobserve(e.target);
+    if(e.target!==fr){e.target.classList.add('in');return}
+    if(hold)pending=true;else play(Math.max(0,1300-performance.now())+'ms');
+  })},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
 <script src="tsp.js" defer></script>
+<script src="ux.js?v=1" defer></script>
 </body>
 </html>
