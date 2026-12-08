@@ -444,16 +444,14 @@
     fr.style.setProperty('--now',(v?a.top+a.height/2-r.top+.25*(b.top-a.top):a.left+a.width/2-r.left+.25*(b.left-a.left))+'px');
   }
   if(fr){now();addEventListener('resize',now);addEventListener('load',now);if(document.fonts)document.fonts.ready.then(now)}
-  // make sure the timeline is seen: if it is not on screen once the profile has appeared,
-  // and the visitor has not scrolled or used the page yet, glide down to it once
+  // the timeline must be seen: once the profile has appeared, the page glides down to it as it starts
+  // playing, on every screen size (unless the visitor has already scrolled or used the page)
   if(fr&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     var used=false;['wheel','touchstart','keydown','mousedown'].forEach(function(t){addEventListener(t,function(){used=true},{once:true,passive:true})});
     setTimeout(function(){
-      var seen=null;try{seen=sessionStorage.getItem('frise')}catch(x){}
-      if(used||seen||scrollY>0)return;
-      var b=fr.getBoundingClientRect();
-      if(b.bottom>innerHeight-8)document.getElementById('parcours').scrollIntoView({behavior:'smooth',block:'start'});
-    },Math.max(0,1700-performance.now()));
+      if(used||scrollY>0)return;
+      document.getElementById('parcours').scrollIntoView({behavior:'smooth',block:'start'});
+    },Math.max(0,1300-performance.now()));
   }
   // browsers without page transitions: the page fades out before the next one loads
   if(!('onpagereveal' in window)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -469,7 +467,7 @@
   }
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target===fr){now();}if(e.target===fr){fr.style.setProperty('--t0',Math.max(0,1300-performance.now())+'ms');try{sessionStorage.setItem('frise','1')}catch(x){}}e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(e.target===fr){now();}if(e.target===fr){fr.style.setProperty('--t0',Math.max(0,1300-performance.now())+'ms')}e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
