@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets — Marius Rorive</title>
-<meta name="description" content="Les projets de Marius Rorive en détail : vérification formelle assistée par LLM, modèle de langage codé depuis zéro, recuit simulé, pricing de produits dérivés, modèle de Heston, Gridworld et calcul haute performance.">
+<meta name="description" content="Les projets de Marius Rorive en détail : vérification formelle assistée par LLM, modèle de langage codé depuis zéro, recuit simulé, pricing de produits dérivés, modèle de Heston, Gridworld et analyse de données.">
 <link rel="canonical" href="https://mariusrorive-del.github.io/projets.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Marius Rorive">
 <meta property="og:title" content="Projets — Marius Rorive">
-<meta property="og:description" content="Les projets de Marius Rorive en détail : vérification formelle assistée par LLM, modèle de langage codé depuis zéro, recuit simulé, pricing de produits dérivés, modèle de Heston, Gridworld et calcul haute performance.">
+<meta property="og:description" content="Les projets de Marius Rorive en détail : vérification formelle assistée par LLM, modèle de langage codé depuis zéro, recuit simulé, pricing de produits dérivés, modèle de Heston, Gridworld et analyse de données.">
 <meta property="og:url" content="https://mariusrorive-del.github.io/projets.html">
 <meta property="og:image" content="https://mariusrorive-del.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231e3a8a'/><text x='27' y='41' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='700' fill='%23ffffff' text-anchor='middle' letter-spacing='-1'>MR</text><rect x='47' y='34' width='7' height='7' fill='%238fb3ff'/></svg>">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 <script>(function(r){r.classList.add('js');addEventListener('pagereveal',function(e){var t=e.viewTransition,a=window.navigation&&navigation.activation;if(t&&t.types&&a&&a.from&&a.entry&&a.navigationType==='traverse'&&a.entry.index<a.from.index)t.types.add('back')});try{if(sessionStorage.getItem('go')){sessionStorage.removeItem('go');r.classList.add('go');setTimeout(function(){r.classList.remove('go')},900)}}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -132,6 +132,7 @@
           <figcaption><span lang="fr">20 villes · 2000 itérations · loi h*</span><span lang="en">20 cities · 2000 iterations · h* schedule</span></figcaption>
         </figure>
           </div>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><b>8 / 100</b> <span lang="fr">essais qui atteignent et gardent le minimum, contre 4 au mieux avec une constante fixe</span><span lang="en">runs that reach and keep the minimum, versus 4 at best with a fixed constant</span></p>
           <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>Python</b> · Metropolis–Hastings · LaTeX</p>
           <div class="plinks"><a lang="fr" href="resume-recuit-simule.pdf" target="_blank" rel="noopener">Résumé (2 pages) →</a><a lang="en" href="resume-recuit-simule-en.pdf" target="_blank" rel="noopener">Summary (2 pages) →</a><a href="rapport-recuit-simule.pdf" target="_blank" rel="noopener"><span lang="fr">Rapport complet (15 pages)</span><span lang="en">Full report (15 pages, in French)</span> →</a></div>
         </div>
@@ -145,6 +146,7 @@
           <p class="desc"><span lang="fr">Comment passer de la description d'un produit financier à un modèle de son prix : du <b>modèle binomial</b> à <b>Black–Scholes</b>, puis au <b>modèle de Heston</b> à volatilité stochastique.</span><span lang="en">How to go from describing a financial product to modelling its price: from the <b>binomial model</b> to <b>Black–Scholes</b>, then to the <b>Heston</b> stochastic volatility model.</span></p>
           <ul lang="fr"><li>Produits : actions, obligations, options, futures, swaps ; volatilité et taux directeurs</li><li>Temps discret : modèle de Cox–Ross–Rubinstein, absence d'arbitrage, probabilité risque-neutre</li><li>Temps continu : calcul d'Itô, Black–Scholes comme limite du modèle binomial, mouvement brownien fractionnaire</li><li>Simulation de Heston par schéma d'Euler en Python ; options exotiques</li></ul>
           <ul lang="en"><li>Products: stocks, bonds, options, futures, swaps; volatility and policy rates</li><li>Discrete time: Cox–Ross–Rubinstein model, no-arbitrage, risk-neutral probability</li><li>Continuous time: Itô calculus, Black–Scholes as the limit of the binomial model, fractional Brownian motion</li><li>Heston simulation with an Euler scheme in Python; exotic options</li></ul>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><b><i>O</i>(1/<i>N</i>)</b> <span lang="fr">erreur de l'arbre binomial face à Black–Scholes, qui oscille selon la parité de N</span><span lang="en">error of the binomial tree against Black–Scholes, oscillating with the parity of N</span></p>
           <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>Python</b> · Monte-Carlo · LaTeX</p>
           <div class="plinks"><a lang="fr" href="synthese-finance.pdf" target="_blank" rel="noopener">Synthèse (5 pages) →</a><a lang="en" href="synthese-finance-en.pdf" target="_blank" rel="noopener">Summary (5 pages) →</a></div>
         </div>
@@ -158,6 +160,7 @@
           <p class="desc"><span lang="fr">La suite naturelle du projet de pricing : simuler le modèle, calculer le prix d'un call <b>par deux méthodes</b> et retrouver le <b>smile de volatilité</b> que Black–Scholes ne sait pas reproduire.</span><span lang="en">The natural follow-up to the pricing project: simulate the model, price a call <b>with two methods</b> and recover the <b>volatility smile</b> that Black–Scholes cannot reproduce.</span></p>
           <ul lang="fr"><li>Simulation par schéma d'Euler à troncature complète</li><li>Prix d'un call par la formule semi-fermée (transformée de Fourier) et par Monte-Carlo, avec le biais de discrétisation</li><li>Smile de volatilité implicite : effet de la corrélation ρ et de la volatilité de la variance ξ</li></ul>
           <ul lang="en"><li>Simulation with a full-truncation Euler scheme</li><li>Call price by the semi-closed formula (Fourier transform) and by Monte Carlo, with the discretization bias</li><li>Implied volatility smile: effect of the correlation ρ and of the volatility of variance ξ</li></ul>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><b>0,1 %</b> <span lang="fr">écart entre Monte-Carlo et la formule semi-fermée (400 000 trajectoires, 256 pas)</span><span lang="en">gap between Monte Carlo and the semi-closed formula (400,000 paths, 256 steps)</span></p>
           <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>Python</b> · NumPy · SciPy · Jupyter</p>
           <div class="plinks"><a href="https://github.com/mariusrorive-del/heston/blob/main/heston.ipynb" target="_blank" rel="noopener"><span lang="fr">Ouvrir le notebook</span><span lang="en">Open the notebook (in French)</span> →</a></div>
         </div>
@@ -171,6 +174,7 @@
           <p class="desc"><span lang="fr">À partir de 973 adhérents et 9 variables (sexe, niveau, poids, taille, IMC, durée des séances, calories, masse grasse, eau), identifier des <b>profils types</b> avec les <b>statistiques descriptives</b>, l'<b>ACP</b> et la <b>classification</b>.</span><span lang="en">From 973 members and 9 variables (sex, level, weight, height, BMI, session length, calories, body fat, water), identify <b>typical profiles</b> using <b>descriptive statistics</b>, <b>PCA</b> and <b>clustering</b>.</span></p>
           <ul lang="fr"><li>Corrélations et rapport de corrélation η² : le niveau d'expérience explique l'essentiel de la masse grasse, de la durée des séances et des calories ; le sexe et le niveau sont indépendants</li><li>ACP : trois axes gardés (85,9 % de l'inertie), un axe « entraînement » et un axe « morphologie » ; les experts se détachent nettement</li><li>Classification hiérarchique (Ward, liens complet et moyen), k-means et PAM, comparées par l'indice de Rand ajusté et testées avec plusieurs distances</li><li>Résultat : trois profils, les experts, un groupe mixte de novices et d'intermédiaires, et des femmes novices ou intermédiaires au profil distinct</li></ul>
           <ul lang="en"><li>Correlations and the η² correlation ratio: experience level explains most of the body fat, session length and calories; sex and level are independent</li><li>PCA: three axes kept (85.9% of inertia), a "training" axis and a "body type" axis; experts clearly stand apart</li><li>Hierarchical clustering (Ward, complete and average linkage), k-means and PAM, compared with the adjusted Rand index and tested with several distances</li><li>Result: three profiles, the experts, a mixed group of beginners and intermediates, and beginner or intermediate women with a distinct profile</li></ul>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><b>973</b> <span lang="fr">adhérents analysés</span><span lang="en">gym members analysed</span></p>
           <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>R</b> · FactoMineR · ggplot2 · LaTeX</p>
           <div class="plinks"><a href="resume-analyse-donnees.pdf" target="_blank" rel="noopener"><span lang="fr">Résumé (2 pages)</span><span lang="en">Summary (2 pages, in French)</span> →</a></div>
         </div>
@@ -194,22 +198,12 @@
           <ul lang="fr"><li>Moteur de règles, rendu terminal et Pygame, niveaux décrits en JSON</li><li>Un sphinx qui pose des énigmes générées par un modèle de langage local (Ollama)</li><li>Ma part : ennemis et système de tours, étoile d'invincibilité, cinq niveaux du chapitre 2, archive de livraison et contrôle des noms de branches dans GitHub Actions, un QCM de révision de 506 questions</li></ul>
           <ul lang="en"><li>Rules engine, terminal and Pygame rendering, levels described in JSON</li><li>A sphinx that asks riddles generated by a local language model (Ollama)</li><li>My part: enemies and turn system, invincibility star, five chapter 2 levels, delivery archive and branch-name check in GitHub Actions, a 506-question revision quiz</li></ul>
           <p class="meta"><span class="pill"><span lang="fr">Compétences</span><span lang="en">Skills</span></span><b><span lang="fr">Travail en équipe</span><span lang="en">Teamwork</span></b> · <span lang="fr">revue de code</span><span lang="en">code review</span> · <span lang="fr">intégration continue</span><span lang="en">continuous integration</span></p>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><b>7</b> <span lang="fr">développeurs</span><span lang="en">developers</span> · <b>10</b> <span lang="fr">pull requests, dont 5 des miennes</span><span lang="en">pull requests, 5 of them mine</span></p>
           <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>Python</b> · Pygame · pytest · Ruff · <b>GitHub Actions</b></p>
           <div class="plinks"><a href="https://github.com/mariusrorive-del/INSA_PROJECT_GRIDWORLD" target="_blank" rel="noopener"><span lang="fr">Voir le code sur GitHub</span><span lang="en">View the code on GitHub</span> →</a></div>
         </div>
       </div>
 
-      <div class="item rv" id="hpc">
-        <div class="when">INSA Toulouse</div>
-        <div>
-          <div class="head"><h3><span lang="fr">Algèbre linéaire haute performance</span><span lang="en">High-performance linear algebra</span></h3></div>
-          <div class="role"><span lang="fr"><b>Calcul scientifique</b> en C et C++</span><span lang="en"><b>Scientific computing</b> in C and C++</span></div>
-          <p class="desc"><span lang="fr">Faire tourner l'algèbre linéaire dense plus vite, en <b>parallélisant avec OpenMP</b> et en écrivant du code qui <b>respecte la mémoire cache</b>.</span><span lang="en">Making dense linear algebra run faster by <b>parallelizing with OpenMP</b> and writing <b>cache-aware code</b>.</span></p>
-          <ul lang="fr"><li>Parallélisation avec OpenMP</li><li>Appels BLAS et optimisation de la hiérarchie mémoire</li></ul>
-          <ul lang="en"><li>Parallelization with OpenMP</li><li>BLAS calls and memory-hierarchy optimization</li></ul>
-          <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>C</b> · <b>C++</b> · OpenMP · BLAS</p>
-        </div>
-      </div>
 
       <div class="item rv" id="web">
         <div class="when"><span lang="fr">Projet personnel</span><span lang="en">Personal project</span></div>
