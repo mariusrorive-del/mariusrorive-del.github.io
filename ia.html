@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231e3a8a'/><text x='27' y='41' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='700' fill='%23ffffff' text-anchor='middle' letter-spacing='-1'>MR</text><rect x='47' y='34' width='7' height='7' fill='%238fb3ff'/></svg>">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <script>(function(r){r.classList.add('js');addEventListener('pagereveal',function(e){var t=e.viewTransition,a=window.navigation&&navigation.activation;if(t&&t.types&&a&&a.from&&a.entry&&a.navigationType==='traverse'&&a.entry.index<a.from.index)t.types.add('back')});try{if(sessionStorage.getItem('go')){sessionStorage.removeItem('go');r.classList.add('go');setTimeout(function(){r.classList.remove('go')},900)}}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
@@ -123,36 +123,36 @@
     <div class="steps">
       <div class="step rv">
         <div class="num">1</div>
-        <h4><span lang="fr">Spécification</span><span lang="en">Specification</span></h4>
+        <h3><span lang="fr">Spécification</span><span lang="en">Specification</span></h3>
         <p><span lang="fr">Un modèle de langage rédige les contrats (ACSL) et les invariants de boucle de chaque fonction.</span><span lang="en">A language model writes the contracts (ACSL) and loop invariants of each function.</span></p>
       </div>
       <div class="step rv">
         <div class="num">2</div>
-        <h4><span lang="fr">Preuve</span><span lang="en">Proof</span></h4>
+        <h3><span lang="fr">Preuve</span><span lang="en">Proof</span></h3>
         <p><span lang="fr">Le code est traduit en obligations de preuve. Le solveur SMT Z3 les prouve, ou trouve un contre-exemple.</span><span lang="en">The code is turned into proof obligations. The Z3 SMT solver proves them, or finds a counterexample.</span></p>
       </div>
       <div class="step rv">
         <div class="num">3</div>
-        <h4><span lang="fr">Contre-exemple</span><span lang="en">Counterexample</span></h4>
+        <h3><span lang="fr">Contre-exemple</span><span lang="en">Counterexample</span></h3>
         <p><span lang="fr">Chaque contre-exemple est recompilé et exécuté sur le vrai binaire .</span><span lang="en">Each counterexample is recompiled and run on the real binary.</span></p>
       </div>
     </div>
 
     <div class="vgrid">
       <div class="vbox rv">
-        <h4><span lang="fr">Principe</span><span lang="en">Principle</span></h4>
+        <h3><span lang="fr">Principe</span><span lang="en">Principle</span></h3>
         <p><span lang="fr">Le LLM propose, le moteur décide. Rien de ce que suggère le LLM n'est gardé sans preuve, et l'outil affiche toujours ce qui est prouvé, ce qui est supposé et ce qui sort de son périmètre.</span><span lang="en">The LLM proposes, the engine decides. Nothing the LLM suggests is kept without proof, and the tool always shows what is proven, what is assumed and what is out of scope.</span></p>
       </div>
       <div class="vbox rv">
-        <h4><span lang="fr">Erreurs détectées</span><span lang="en">Errors detected</span></h4>
+        <h3><span lang="fr">Erreurs détectées</span><span lang="en">Errors detected</span></h3>
         <div class="chips"><span class="chip"><span lang="fr">Débordements de tableau</span><span lang="en">Array overflows</span></span><span class="chip"><span lang="fr">Dépassements arithmétiques</span><span lang="en">Arithmetic overflows</span></span><span class="chip"><span lang="fr">Divisions par zéro</span><span lang="en">Division by zero</span></span><span class="chip"><span lang="fr">Pointeurs nuls</span><span lang="en">Null pointers</span></span><span class="chip"><span lang="fr">Violations de contrat</span><span lang="en">Contract violations</span></span></div>
       </div>
       <div class="vbox rv">
-        <h4><span lang="fr">Optimisation</span><span lang="en">Optimization</span></h4>
+        <h3><span lang="fr">Optimisation</span><span lang="en">Optimization</span></h3>
         <p><span lang="fr">Un optimiseur propose des versions plus rapides des fonctions prouvées, jusqu'à la parallélisation OpenMP, et ne garde que celles que le solveur prouve équivalentes à l'original.</span><span lang="en">An optimizer proposes faster versions of proven functions, up to OpenMP parallelization, and keeps only those the solver proves equivalent to the original.</span></p>
       </div>
       <div class="vbox rv">
-        <h4><span lang="fr">État</span><span lang="en">Status</span></h4>
+        <h3><span lang="fr">État</span><span lang="en">Status</span></h3>
         <p><span lang="fr">Un prototype qui fonctionne : une application de bureau, une ligne de commande, et une extension VS Code qui souligne les erreurs directement dans l'éditeur.</span><span lang="en">A working prototype: a desktop app, a command line, and a VS Code extension that flags errors right in the editor.</span></p>
       </div>
     </div>
