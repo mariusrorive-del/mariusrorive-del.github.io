@@ -19,7 +19,46 @@
     toTop();
     var b=doc.querySelector('.brand');if(b)b.focus({preventScroll:true});
   });
-  function toTop(){scrollTo({top:0,behavior:still.matches?'auto':'smooth'})}
+  function toTop(){glideTo(0)}
+
+  // in-page jumps (menu, links, palette, back to top) glide with the same soft easing as the rest of the site
+  // instead of the browser's own jump; a wheel, a touch or a key from the visitor stops the glide at once
+  // (the target is measured again on every frame, so images or fonts that load mid-glide do not throw it off)
+  var gliding=null;
+  function glideTo(to,done){
+    function aim(){var y=typeof to==='function'?to():to;return Math.max(0,Math.min(y,root.scrollHeight-innerHeight))}
+    if(gliding)gliding();
+    var y0=scrollY,d=aim()-y0;
+    if(still.matches||Math.abs(d)<2){scrollTo(0,aim());if(done)done();return}
+    var dur=Math.min(1100,420+Math.abs(d)*.28),t0=null,live=true,ev=['wheel','touchstart','keydown','mousedown'];
+    function stop(){if(!live)return;live=false;gliding=null;root.style.scrollBehavior='';ev.forEach(function(t){removeEventListener(t,stop)})}
+    gliding=stop;root.style.scrollBehavior='auto';
+    ev.forEach(function(t){addEventListener(t,stop,{passive:true})});
+    requestAnimationFrame(function step(t){
+      if(!live)return;
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/dur);
+      scrollTo(0,y0+(aim()-y0)*(p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2));
+      if(p<1)requestAnimationFrame(step);else{stop();if(done)done()}
+    });
+  }
+  function jump(t,hash){
+    if(hash&&location.hash!==hash)history.pushState(null,'',hash);
+    var pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+    glideTo(function(){return scrollY+t.getBoundingClientRect().top-pad},function(){
+      if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');
+      t.focus({preventScroll:true});
+    });
+  }
+  doc.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="#"]');
+    if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.classList.contains('skip'))return;
+    var u=new URL(a.href,location.href);
+    if(u.origin!==location.origin||u.pathname!==location.pathname||u.search!==location.search||!u.hash)return;
+    var t=doc.getElementById(decodeURIComponent(u.hash.slice(1)));
+    if(!t)return;
+    e.preventDefault();jump(t,u.hash);
+  });
 
   // the e-mail address is also copied, for visitors who have no mail app set up
   var toast=null,hide=0;
@@ -209,7 +248,7 @@
     close(!(h&&!it.ext&&h.charAt(0)!=='#'));
     if(it.run){it.run();return}
     if(it.ext){window.open(h,'_blank','noopener');return}
-    if(h.charAt(0)==='#'){var t=doc.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'});return}
+    if(h.charAt(0)==='#'){var t=doc.getElementById(h.slice(1));if(t)jump(t,h);return}
     location.href=h;
   }
   doc.addEventListener('keydown',function(e){
