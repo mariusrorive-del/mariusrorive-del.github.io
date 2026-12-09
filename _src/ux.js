@@ -113,7 +113,7 @@
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
   addEventListener('resize',onScroll);
-  onScroll();
+  requestAnimationFrame(function(){setTimeout(onScroll)});
 
   // a soft light follows the mouse over cards and tiles
   doc.addEventListener('pointermove',function(e){

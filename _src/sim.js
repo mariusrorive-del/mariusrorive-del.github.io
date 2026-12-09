@@ -133,7 +133,8 @@
     });
   }
 
-  colors();size();render();
+  // colours and size are read once the page has been laid out, so the first paint is not held back
+  colors();readout();requestAnimationFrame(function(){setTimeout(function(){size();render()})});
   var begun=false;
   function begin(){
     if(begun)return;begun=true;
