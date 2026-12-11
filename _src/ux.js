@@ -1,6 +1,7 @@
 // Small comforts shared by every page: a back-to-top button, the e-mail address copied when it is
 // clicked, the Pages menu opened by a tap or the keyboard, the section in view shown in the bar, a soft
-// light that follows the pointer over cards, and a command palette (Ctrl K, ⌘K on a Mac, or "/").
+// light that follows the pointer over cards, the definition of a tag shown when it is hovered, focused or
+// tapped, and a command palette (Ctrl K, ⌘K on a Mac, or "/").
 (function(){
   var root=document.documentElement, doc=document;
   var still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -122,6 +123,60 @@
     var r=c.getBoundingClientRect();
     c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
   },{passive:true});
+
+  // every tag under a project explains itself: hovering it, tabbing to it or tapping it shows its definition in a
+  // small bubble above the tag (below it when the bar is in the way), kept inside the screen
+  var tags=doc.querySelectorAll('.chip[data-fr]');
+  if(tags.length){
+    var tip=doc.createElement('div'),tipOn=null,tipIn=0,tipOut=0;
+    tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');
+    doc.body.appendChild(tip);
+    var tipPlace=function(c){
+      tip.style.left='0px';tip.style.top='0px';
+      var r=c.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,mid=r.left+r.width/2;
+      var x=Math.max(10,Math.min(mid-w/2,root.clientWidth-w-10)),low=r.top-h-12<66;
+      tip.style.left=x+'px';tip.style.top=(low?r.bottom+10:r.top-h-10)+'px';
+      tip.style.setProperty('--ax',Math.max(14,Math.min(w-14,mid-x))+'px');
+      tip.classList.toggle('low',low);
+    };
+    var tipShow=function(c){
+      clearTimeout(tipIn);clearTimeout(tipOut);
+      if(tipOn===c)return;
+      if(tipOn)tipOn.removeAttribute('aria-describedby');
+      tipOn=c;tip.textContent='';
+      ['fr','en'].forEach(function(l){var s=doc.createElement('span');s.lang=l;s.textContent=c.getAttribute('data-'+l);tip.appendChild(s)});
+      tip.classList.toggle('on-dark',!!c.closest('.band.dark'));
+      c.setAttribute('aria-describedby','tip');
+      tipPlace(c);tip.classList.add('on');
+    };
+    var tipHide=function(){
+      clearTimeout(tipIn);clearTimeout(tipOut);
+      if(!tipOn)return;
+      tipOn.removeAttribute('aria-describedby');tipOn=null;tip.classList.remove('on');
+    };
+    var tipLeave=function(){
+      clearTimeout(tipIn);
+      if(tipOn&&doc.activeElement!==tipOn){clearTimeout(tipOut);tipOut=setTimeout(tipHide,150)}
+    };
+    tags.forEach(function(c){
+      c.tabIndex=0;
+      c.addEventListener('pointerenter',function(e){
+        if(e.pointerType!=='mouse')return;
+        clearTimeout(tipIn);
+        if(tipOn)tipShow(c);else tipIn=setTimeout(function(){tipShow(c)},90);
+      });
+      c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')tipLeave()});
+      c.addEventListener('focus',function(){tipShow(c)});
+      c.addEventListener('click',function(){tipShow(c)});
+      c.addEventListener('blur',function(){if(tipOn===c)tipHide()});
+    });
+    // the bubble itself can be hovered, so it does not vanish while the pointer moves onto it to read
+    tip.addEventListener('pointerenter',function(){clearTimeout(tipOut)});
+    tip.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')tipLeave()});
+    doc.addEventListener('keydown',function(e){if(e.key==='Escape')tipHide()});
+    addEventListener('scroll',function(){if(!tipOn)return;if(doc.activeElement===tipOn)tipPlace(tipOn);else tipHide()},{passive:true});
+    addEventListener('resize',function(){if(tipOn)tipPlace(tipOn)});
+  }
 
   // command palette: jump to any section, page, document or action from the keyboard
   var mac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||'');

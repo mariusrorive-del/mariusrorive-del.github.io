@@ -342,6 +342,11 @@ footer a{color:var(--ink-2)}
 .vbox{position:relative;isolation:isolate;border:1px solid var(--dark-line);border-radius:var(--r);padding:28px;background:color-mix(in srgb,var(--dark-2) 60%,transparent)}
 .vbox .chips{padding-top:4px}
 .band.dark .chip{border-color:var(--dark-line);color:#c3cede}
+/* a tag that carries a definition: the help cursor, and it lights up while its bubble is open */
+.chip[data-fr]{cursor:help;transition:border-color .2s,color .2s}
+.chip[data-fr]:hover,.chip[data-fr][aria-describedby]{border-color:var(--ink-3);color:var(--ink)}
+.band.dark .chip[data-fr]:hover,.band.dark .chip[data-fr][aria-describedby]{border-color:var(--dark-ink-2);color:var(--dark-ink)}
+.chip:focus-visible{outline-offset:2px}
 
 /* internship page: opening figure, the implied volatility smile of the Heston notebook as the correlation varies */
 .page-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:56px;align-items:center}
@@ -502,6 +507,19 @@ main:focus,[tabindex="-1"]:focus{outline:none}
   background:var(--ink);color:var(--bg);font:500 12.5px/1.4 var(--mono);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.25);
   opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* the definition bubble of a tag, placed by ux.js above the tag (below it, .low, when the bar is in the way) */
+.tip{position:fixed;left:0;top:0;z-index:40;width:max-content;max-width:min(290px,calc(100vw - 20px));padding:10px 13px;border-radius:9px;
+  background:var(--ink);color:var(--bg);font:400 13px/1.5 var(--font);letter-spacing:0;text-align:left;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility 0s .15s}
+.tip.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .15s}
+.tip::after{content:"";position:absolute;left:var(--ax,50%);top:100%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:inherit;transform:rotate(45deg)}
+.tip.low::after{top:0}
+.tip.on-dark{background:var(--dark-ink);color:var(--dark)}
+@media (prefers-reduced-motion:no-preference){
+  .tip{transform:translateY(4px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+  .tip.low{transform:translateY(-4px)}
+  .tip.on{transform:none;transition:opacity .15s,transform .15s}
+}
 .kp{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:13vh 16px 16px;
   background:color-mix(in srgb,#0b1220 38%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .kp.open{display:flex}
