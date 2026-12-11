@@ -201,6 +201,9 @@ details[open] summary::after{transform:rotate(45deg)}
 details ul{margin:14px 0 0 18px;color:var(--ink-2);font-size:14.5px}
 details li{margin:5px 0}
 details li::marker{color:var(--accent)}
+.proto ul{max-width:74ch;line-height:1.6}
+.proto b{color:var(--ink);font-weight:600}
+.proto sub,.proto sup{font-size:.72em;line-height:0}
 .more{margin-top:14px;font-size:14.5px;font-weight:500}
 .allp{display:inline-flex;align-items:center;gap:8px;margin-top:36px;padding-bottom:5px;border-bottom:1.5px solid var(--accent);color:var(--ink);font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em}
 .allp:hover{text-decoration:none;color:var(--accent-ink)}
