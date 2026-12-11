@@ -334,43 +334,38 @@ footer a{color:var(--ink-2)}
 .vbox .chips{padding-top:4px}
 .band.dark .chip{border-color:var(--dark-line);color:#c3cede}
 
-/* internship page: opening figure, gradient descent against simulated annealing on the same landscape */
+/* internship page: opening figure, the implied volatility smile of the Heston notebook as the correlation varies */
 .page-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:56px;align-items:center}
 .split .lead{margin-top:0}
-.land svg{display:block;width:100%;height:auto;aspect-ratio:8/5}
-.land .c{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-opacity:calc(.62 - var(--k) * .03)}
-.land .gd{fill:none;stroke:var(--ink-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.land .sa{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.land .st{fill:var(--card);stroke:var(--ink-2);stroke-width:1.6}
-.land .mn{fill:var(--card);stroke:var(--ink-2);stroke-width:2}
-.land .mg{fill:var(--accent);stroke:var(--card);stroke-width:2}
-.land .ping{fill:var(--accent);opacity:0}
-.land .st,.land .mn,.land .mg,.land .ping{transform-box:fill-box;transform-origin:center}
-.land .dot{fill:var(--accent);stroke:var(--card);stroke-width:1.5}
-.land .dot.g{fill:var(--ink-2)}
-.land text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
-.land .lab{font:600 12.5px var(--font);fill:var(--ink)}
-.land .lab.g{fill:var(--accent-ink)}
-.land .lab.s{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-3)}
-.land figcaption.lg{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 16px 14px;border-top:1px solid var(--line);font:400 11.5px/1.45 var(--mono);color:var(--ink-3)}
-.land .lg > span{display:inline-flex;align-items:flex-start;gap:9px}
-.land .lg > span::before{content:"";flex:none;width:18px;height:2px;margin-top:.68em;border-radius:1px;background:var(--ink-2)}
-.land .lg > .k-sa::before{background:var(--accent)}
+.smile svg{display:block;width:100%;height:auto;aspect-ratio:8/5}
+.smile .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.smile .axis{stroke:var(--line);stroke-width:1}
+.smile .tick{font:400 10.5px var(--mono);fill:var(--ink-3)}
+.smile .ttl{font:500 10px var(--mono);letter-spacing:.07em;fill:var(--ink-3)}
+.smile .area{fill:var(--accent);fill-opacity:.08}
+.smile .bs{stroke:var(--ink-2);stroke-width:1.3;stroke-dasharray:5 4}
+.smile .gh{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-opacity:.5}
+.smile .live{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.smile .bsl,.smile .rho{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.smile .bsl{font:500 11px var(--mono);fill:var(--ink-2)}
+.smile .rho{font:600 12.5px var(--mono);fill:var(--accent-ink)}
+.smile figcaption.lg{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 16px 14px;border-top:1px solid var(--line);font:400 11.5px/1.45 var(--mono);color:var(--ink-3)}
+.smile .lg > span{display:inline-flex;align-items:flex-start;gap:9px}
+.smile .lg > span::before{content:"";flex:none;width:18px;height:2px;margin-top:.68em;border-radius:1px;background:var(--accent)}
+.smile .lg > .k-bs::before{background:repeating-linear-gradient(90deg,var(--ink-2) 0 5px,transparent 5px 8px)}
 @media (prefers-reduced-motion:no-preference){
-  .js:not(.settled) .page-hero .land{animation:sim-in 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
-  .js:not(.settled) .land .c{stroke-dasharray:1;animation:line-draw 1.1s cubic-bezier(.65,0,.35,1) calc(.2s + var(--k) * .04s) both}
-  .js:not(.settled) .land .gd{stroke-dasharray:1;animation:line-draw .9s cubic-bezier(.65,0,.35,1) var(--t) both}
-  .js:not(.settled) .land .sa{stroke-dasharray:1;animation:line-draw 1.25s cubic-bezier(.35,0,.45,1) 1.05s both}
-  .js:not(.settled) .land .st{animation:dot-in .45s cubic-bezier(.34,1.56,.64,1) .55s both}
-  .js:not(.settled) .land .mn{animation:dot-in .45s cubic-bezier(.34,1.56,.64,1) var(--t) both}
-  .js:not(.settled) .land .mg{animation:dot-in .5s cubic-bezier(.34,1.56,.64,1) 2.2s both}
-  .land .ping{animation:land-ping 3s cubic-bezier(.2,.8,.2,1) 2.4s infinite}
+  .js:not(.settled) .page-hero .smile{animation:sim-in 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
+  .js:not(.settled) .smile .ax{animation:smile-fade .6s ease .3s both}
+  .js:not(.settled) .smile .bs{transform-box:fill-box;transform-origin:left;animation:draw-x .9s cubic-bezier(.65,0,.35,1) .45s both}
+  .js:not(.settled) .smile .gh{stroke-dasharray:1;animation:line-draw .9s cubic-bezier(.65,0,.35,1) var(--t) both}
+  .js:not(.settled) .smile .live{stroke-dasharray:1;animation:line-draw 1.1s cubic-bezier(.65,0,.35,1) 1s both}
+  .js:not(.settled) .smile .area{animation:smile-fade .6s ease 1.7s both}
+  .js:not(.settled) .smile .bsl,.js:not(.settled) .smile .rho{animation:smile-fade .5s ease 1.2s both}
 }
-@media (prefers-reduced-motion:reduce){.land .dot{display:none}}
 @keyframes line-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes land-ping{0%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.4)}}
+@keyframes smile-fade{from{opacity:0}}
 @media (max-width:860px){.page-hero.split{grid-template-columns:minmax(0,1fr);gap:44px}}
-@media (max-width:560px){.land .lab{font-size:15px}.land .lab.s{font-size:12.5px}}
+@media (max-width:560px){.smile .tick,.smile .ttl{font-size:13px}.smile .bsl{font-size:13.5px}.smile .rho{font-size:15px}}
 
 /* internship page: criteria, pitch */
 .js .skills.pitch .sk:nth-child(2){transition-delay:.08s}

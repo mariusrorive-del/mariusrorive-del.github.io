@@ -12,7 +12,7 @@ import pathlib, re, sys
 SITE = pathlib.Path(__file__).resolve().parent.parent
 SRC = SITE / "_src"
 PAGES = ["index.html", "projets.html", "competences.html", "ia.html", "stage.html", "404.html"]
-SCRIPTS = ["sim.js", "tsp.js", "ux.js"]
+SCRIPTS = ["sim.js", "tsp.js", "smile.js", "ux.js"]
 # the two fonts seen first (body text and headings, Latin letters) start downloading with the page
 PRELOAD = [
     "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
