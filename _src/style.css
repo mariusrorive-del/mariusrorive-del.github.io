@@ -17,7 +17,7 @@
     --shadow:0 1px 0 rgba(0,0,0,.4),0 18px 44px -22px rgba(0,0,0,.8); --dark:#070d1a; --dark-2:#0e1830; --dark-line:#1f2f4f;}
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:116px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
   font-size:17px;line-height:1.55;letter-spacing:-.005em;overflow-x:clip}
 a{color:var(--accent-ink);text-decoration:none}
@@ -35,13 +35,22 @@ nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:satur
 .brand::before{content:"";width:10px;height:10px;background:var(--accent);flex:none}
 .brand:hover{text-decoration:none}
 .links{display:flex;margin-left:auto;align-self:stretch;align-items:stretch;gap:2px}
-.links > a{position:relative;display:flex;align-items:center;padding:0 12px;color:var(--ink-2);font:500 11.5px/1 var(--mono);
+.links > a,.dd-t{display:flex;align-items:center;padding:0 12px;color:var(--ink-2);font:500 11.5px/1 var(--mono);
   text-transform:uppercase;letter-spacing:.08em;transition:color .2s}
-.links > a:hover{color:var(--ink);text-decoration:none}
-.links .ds{display:none}
-/* the page you are on: its name in the accent colour, over a bar that slides to the new name when the page changes */
-.links > a.cur{color:var(--accent-ink)}
-.here{position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent);view-transition-name:nav-here}
+.dd-t{border:0;background:none;cursor:pointer}
+.links > a:hover,.dd-t:hover,.dd:hover .dd-t,.dd.open .dd-t,.dd:focus-within .dd-t{color:var(--ink);text-decoration:none}
+.links .dd-t.cur{color:var(--accent-ink)}
+@media (min-width:821px){.links > a.on{color:var(--accent-ink)}}
+.dd{position:relative;display:flex}
+.dd-t::after{content:"";display:inline-block;width:5px;height:5px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);opacity:.7}
+.dd-m{display:none;position:absolute;top:100%;right:0;min-width:290px;margin-top:-1px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.dd:hover .dd-m,.dd.open .dd-m{display:block}
+html:not(.js) .dd:focus-within .dd-m{display:block}
+.dd-m a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink);white-space:nowrap}
+.dd-m a:hover,.dd-m a:focus-visible{background:var(--chip);text-decoration:none}
+.dd-m .nm{display:block;font:600 15px/1.2 var(--display);letter-spacing:-.01em}
+.dd-m .ds{display:block;margin-top:4px;font:400 11.5px/1.3 var(--mono);color:var(--ink-3)}
+.dd-m a.cur .nm{color:var(--accent-ink)}
 .kbar{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 10px;border:1px solid var(--line);border-radius:8px;
   background:var(--card);color:var(--ink-3);font:500 11px/1 var(--mono);cursor:pointer;transition:border-color .2s,color .2s}
 .kbar:hover{color:var(--ink);border-color:var(--ink-3)}
@@ -52,7 +61,7 @@ nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:satur
 .seg button.on{background:var(--ink);color:var(--bg)}
 .menu{display:none}
 html:not(.js) .kbar{display:none}
-@media (max-width:1000px){.kbar{width:32px;padding:0;justify-content:center}.kbar kbd{display:none}.links > a{padding:0 10px}.here{left:10px;right:10px}}
+@media (max-width:1000px){.kbar{width:32px;padding:0;justify-content:center}.kbar kbd{display:none}.links > a,.dd-t{padding:0 10px}}
 @media (max-width:820px){
   .nav-in{gap:10px;padding:0 16px}
   .links{display:none}
@@ -66,52 +75,25 @@ html:not(.js) .kbar{display:none}
   nav.open .links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;margin:0;padding:4px 20px 12px;
     background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(0,0,0,.25);max-height:calc(100vh - 64px);overflow-y:auto}
   nav.open .links > a{display:block;padding:15px 0;font:600 18px/1.2 var(--display);letter-spacing:-.02em;text-transform:none;color:var(--ink);border-bottom:1px solid var(--line)}
-  nav.open .links .ds{display:block;margin-top:5px;font:400 11.5px/1.3 var(--mono);letter-spacing:0;color:var(--ink-3)}
-  nav.open .links > a.cur{color:var(--accent-ink)}
-  nav.open .links > a.cur .nm::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;background:var(--accent);vertical-align:2px}
-  nav.open .links > a:last-child{border-bottom:0}
-  .here{display:none}
+  nav.open .dd{display:block}
+  nav.open .dd-t{display:block;padding:18px 0 6px;font-size:10.5px;letter-spacing:.12em;color:var(--ink-3);cursor:default}
+  nav.open .links .dd-t.cur{color:var(--ink-3)}
+  nav.open .dd-t::after{display:none}
+  nav.open .dd-m{display:block;position:static;min-width:0;margin:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+  nav.open .dd-m a{padding:11px 0;border-radius:0;border-bottom:1px solid var(--line)}
+  nav.open .dd-m a:last-child{border-bottom:0}
+  nav.open .dd-m a:hover{background:none}
 }
 
-/* ---------- where am I in the page: once the opening screen has scrolled away, a strip beneath the bar names the
-   page and lists its sections, the one being read underlined; on a phone the list scrolls sideways ---------- */
-.sub{position:fixed;top:56px;left:0;right:0;z-index:9;background:var(--nav);backdrop-filter:saturate(160%) blur(16px);
-  -webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--line);
-  opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
-.deep .sub{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
-.sub-in{max-width:var(--w);margin:0 auto;height:40px;display:flex;align-items:stretch;gap:16px;padding:0 24px}
-.sub-t{display:flex;align-items:center;gap:9px;flex:none;font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.sub-t::before{content:"";width:7px;height:7px;background:var(--accent)}
-.sub-t:hover{text-decoration:none}
-.sub-l{position:relative;display:flex;align-items:stretch;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;
-  --fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
-.sub-l::-webkit-scrollbar{display:none}
-/* when the list is wider than the screen, its cut edges fade out */
-.sub-l.fl{--fl:24px}
-.sub-l.fr{--fr:28px}
-.sub-l a{position:relative;display:flex;align-items:center;flex:none;padding:0 10px;color:var(--ink-3);font:500 11px/1 var(--mono);
-  text-transform:uppercase;letter-spacing:.07em;transition:color .2s}
-.sub-l a:hover{color:var(--ink);text-decoration:none}
-.sub-l a.on{color:var(--accent-ink)}
-.sub-l a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--accent)}
-@media (max-width:820px){
-  .sub-in{gap:10px;padding:0 0 0 16px}
-  .sub-l{margin-left:0}
-}
-@media (prefers-reduced-motion:reduce){.sub,.deep .sub{transform:none;transition:none}}
-
-/* ---------- no dead end: every page closes on the previous and the next one ---------- */
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:var(--w);margin:0 auto;padding:56px 24px}
-.pg{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);
-  transition:border-color .2s,transform .2s}
-.pg:hover{text-decoration:none;border-color:var(--ink-3);transform:translateY(-2px)}
-.pg.next{grid-column:2;text-align:right}
+/* ---------- no dead end: one line closes every page, the previous page on the left and the next on the right ---------- */
+.pager{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;max-width:var(--w);margin:0 auto;padding:44px 24px 52px}
+.pg{display:flex;flex-direction:column;gap:9px;color:var(--ink)}
+.pg:hover{text-decoration:none}
+.pg.next{margin-left:auto;text-align:right}
 .pg-k{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
-.pg-n{font:600 21px/1.15 var(--display);letter-spacing:-.02em}
-.pg-d{font:400 13.5px/1.45 var(--font);color:var(--ink-2)}
-@media (max-width:620px){.pager{grid-template-columns:1fr;padding:40px 16px}.pg.next{grid-column:auto}}
-@media (prefers-reduced-motion:reduce){.pg:hover{transform:none}}
+.pg-n{font:600 20px/1.15 var(--display);letter-spacing:-.02em;transition:color .2s}
+.pg:hover .pg-n{color:var(--accent-ink)}
+@media (max-width:620px){.pager{padding:36px 16px 44px}.pg-n{font-size:18px}}
 
 
 /* ---------- buttons, labels ---------- */
@@ -340,7 +322,6 @@ footer a{color:var(--ink-2)}
 .lost{padding-top:132px;padding-bottom:132px}
 .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .topics .card.wide{grid-column:1/-1}
-.back{display:inline-flex;margin-top:40px;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink)}
 
 /* dark bands (VerifAI, key figures) */
 .band.dark{position:relative;isolation:isolate;overflow:hidden;background:var(--dark);color:var(--dark-ink);border-top-color:var(--dark)}
@@ -484,7 +465,6 @@ footer a{color:var(--ink-2)}
   ::view-transition-group(site-nav){animation:none}
   ::view-transition-old(site-nav){display:none}
   ::view-transition-new(site-nav){animation:none}
-  ::view-transition-group(nav-here){animation-duration:.56s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
   ::view-transition{background:var(--sweep)}
   ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:.56s cubic-bezier(.65,0,.35,1) both}
   ::view-transition-old(root){animation-name:wipe-off}
@@ -511,7 +491,7 @@ footer a{color:var(--ink-2)}
 .skip:focus{top:10px;text-decoration:none}
 main:focus,[tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.links > a:focus-visible,.sub a:focus-visible,.pg:focus-visible{outline-offset:-3px;border-radius:8px}
+.links > a:focus-visible,.dd-t:focus-visible,.dd-m a:focus-visible{outline-offset:-3px;border-radius:8px}
 .up{position:fixed;right:22px;bottom:22px;z-index:9;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;
   background:var(--card);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;
   opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,color .2s,border-color .2s}

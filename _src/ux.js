@@ -1,5 +1,5 @@
 // Small comforts shared by every page: a back-to-top button, the e-mail address copied when it is
-// clicked, the strip beneath the bar that names the page and the section being read, a soft
+// clicked, the Pages menu opened by a tap or the keyboard, the section in view shown in the bar, a soft
 // light that follows the pointer over cards, and a command palette (Ctrl K, ⌘K on a Mac, or "/").
 (function(){
   var root=document.documentElement, doc=document;
@@ -78,21 +78,21 @@
     navigator.clipboard.writeText(addr).then(function(){say(tr('Adresse copiée : ','Address copied: ')+addr)},function(){});
   });
 
-  // where am I: once the opening screen has scrolled away, the strip beneath the bar appears; it names the page and
-  // underlines the section being read, and slides its list sideways to keep that section in view on a narrow screen
-  var sub=doc.querySelector('.sub'),subl=sub&&sub.querySelector('.sub-l'),hero=doc.querySelector('.hero,.page-hero');
-  if(sub&&hero&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){root.classList.toggle('deep',!es[0].isIntersecting)},{rootMargin:'-97px 0px 0px 0px'}).observe(hero);
+  // Pages menu: opens on hover, but also on a tap or with the keyboard; Escape or a click outside closes it
+  var dd=doc.querySelector('.dd'),dt=dd&&dd.querySelector('.dd-t');
+  if(dt){
+    var open=function(o){dd.classList.toggle('open',o);dt.setAttribute('aria-expanded',o?'true':'false')};
+    open(false);
+    dt.addEventListener('click',function(e){e.stopPropagation();open(!dd.classList.contains('open'))});
+    doc.addEventListener('click',function(e){if(!dd.contains(e.target))open(false)});
+    doc.addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){open(false);dt.focus()}});
+    dd.addEventListener('focusout',function(e){if(e.relatedTarget&&!dd.contains(e.relatedTarget))open(false)});
   }
-  function edges(){
-    if(!subl)return;
-    var sl=subl.scrollLeft,more=subl.scrollWidth-subl.clientWidth;
-    subl.classList.toggle('fl',sl>2);subl.classList.toggle('fr',sl<more-2);
-  }
-  if(subl){subl.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);edges()}
-  var spied=sub?[].slice.call(sub.querySelectorAll('.sub-l a[href^="#"]')).map(function(a){
+
+  // home page: the section in view is underlined in the bar
+  var spied=[].slice.call(doc.querySelectorAll('.links > a[href^="#"]')).map(function(a){
     return {a:a,s:doc.getElementById(a.getAttribute('href').slice(1))};
-  }).filter(function(x){return x.s}):[];
+  }).filter(function(x){return x.s});
   function spy(){
     var line=innerHeight*.4,cur=null;
     spied.forEach(function(x){var r=x.s.getBoundingClientRect();if(r.top<=line&&r.bottom>line)cur=x});
@@ -100,10 +100,7 @@
       var on=x===cur;
       if(x.a.classList.contains('on')===on)return;
       x.a.classList.toggle('on',on);
-      if(!on){x.a.removeAttribute('aria-current');return}
-      x.a.setAttribute('aria-current','location');
-      var l=x.a.offsetLeft,w=x.a.offsetWidth,v=subl.clientWidth,sl=subl.scrollLeft;
-      if(l<sl||l+w>sl+v)subl.scrollTo({left:Math.max(0,l-(v-w)/2),behavior:still.matches?'auto':'smooth'});
+      if(on)x.a.setAttribute('aria-current','location');else x.a.removeAttribute('aria-current');
     });
   }
 
