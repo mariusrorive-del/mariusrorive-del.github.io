@@ -444,7 +444,7 @@ footer a{color:var(--ink-2)}
 .btn.big{height:52px;padding:0 26px;font-size:15.5px;border-radius:12px}
 .story{--fx:40px;--pad:96px;position:relative;max-width:var(--w);margin:0 auto;padding:16px 24px 32px var(--pad)}
 .fil{position:absolute;left:calc(var(--fx) - 1px);top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px)}
-.fil span{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0))}
+.fil span{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(var(--p,0));will-change:transform}
 html:not(.js) .fil span{transform:none}
 .ch{padding:88px 0}
 .ch-k{position:relative;margin-bottom:20px;font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent-ink)}
@@ -468,13 +468,15 @@ html:not(.js) .fil span{transform:none}
 .fin .wrap{width:100%}
 .auto{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:34px}
 .auto-bar{display:block;width:200px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
-.auto-bar span{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--q,0))}
+.auto-bar span{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--q,0));will-change:transform}
 .auto-t{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
 .auto-t .t2,.fin.full .auto-t .t1{display:none}
 .fin.full .auto-t .t2{display:inline;color:var(--accent-ink)}
 html:not(.js) .auto{display:none}
 @media (prefers-reduced-motion:no-preference){
   .ch.on .ch-k::after{animation:dot-ping 1s cubic-bezier(.2,.8,.2,1) both}
+  .fil span,.auto-bar span{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .fin.full .auto-bar span{transition:transform .9s linear}
   .cue::after{animation:cue 2.2s cubic-bezier(.65,0,.35,1) infinite}
   .js:not(.settled) .cover-lead{animation:rise .7s cubic-bezier(.2,.8,.2,1) .7s both}
   .js:not(.settled) .cue{animation:cue-in .8s ease 1.3s both}
