@@ -199,6 +199,11 @@ h2{font:600 clamp(32px,4.4vw,54px)/1.02 var(--display);letter-spacing:-.04em;mar
 .kicker{display:flex;align-items:center;gap:9px;font:500 11px/1.35 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
 .kicker::before{content:"";width:6px;height:6px;background:var(--accent);flex:none}
 .card h3{font:600 25px/1.1 var(--display);letter-spacing:-.03em;margin:12px 0 10px}
+/* a card that opens its project (ux.js): the whole card answers, its title says where it goes */
+.card[data-href]{cursor:pointer}
+.card h3 .go{color:inherit;transition:color .2s}
+.card h3 .go:hover,.card[data-href]:hover h3 .go{color:var(--accent-ink);text-decoration:none}
+.ch .row[data-href]{cursor:pointer}
 .card p{color:var(--ink-2);font-size:15.5px;line-height:1.55}
 .card p b{color:var(--ink);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:22px}

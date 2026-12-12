@@ -116,6 +116,18 @@
   addEventListener('resize',onScroll);
   requestAnimationFrame(function(){setTimeout(onScroll)});
 
+  // a project card (home page) or a project line (first page) opens the project it presents: a click anywhere on it
+  // that is not on one of its own links, buttons, demos, tags or open details; Ctrl or ⌘ opens it in a new tab
+  doc.addEventListener('click',function(e){
+    var c=e.target.closest&&e.target.closest('[data-href]');
+    if(!c||e.defaultPrevented||e.button)return;
+    if(e.target.closest('a,button,input,select,textarea,label,summary,details,figure,.chip'))return;
+    if(window.getSelection&&String(getSelection()))return;          // the visitor was selecting text
+    var href=c.getAttribute('data-href');
+    if(e.ctrlKey||e.metaKey){window.open(href,'_blank','noopener');return}
+    var a=doc.createElement('a');a.href=href;a.hidden=true;c.appendChild(a);a.click();a.remove();   // the page change plays as for a link
+  });
+
   // a soft light follows the mouse over cards and tiles
   doc.addEventListener('pointermove',function(e){
     if(e.pointerType!=='mouse')return;
@@ -198,6 +210,7 @@
     {g:'p',i:'→',fr:'Stage : ce que je peux vous apporter',en:'Internship: what I can bring you',k:'stage internship',href:'/stage.html'},
     {g:'p',i:'→',fr:'Tous les projets en détail',en:'All projects in detail',href:'/projets.html'},
     {g:'p',i:'→',fr:'Toutes les compétences',en:'All skills',href:'/competences.html'},
+    {g:'p',i:'▶',fr:'Jouer à Gridworld dans le navigateur',en:'Play Gridworld in the browser',k:'jeu game',href:'/gridworld/'},
     {g:'p',i:'→',fr:'LLM : grands modèles de langage',en:'LLMs: large language models',k:'ia ai verifai',href:'/ia.html'},
     {g:'d',i:'CV',fr:'Ouvrir le CV (PDF)',en:'Open the CV (PDF)',k:'resume',ext:1,href:function(){return root.dataset.lang==='en'?'/cv/CV-Marius-Rorive-EN.pdf':'/cv/CV-Marius-Rorive-FR.pdf'}},
     {g:'d',i:'nb',fr:'Notebook : le modèle de Heston',en:'Notebook: the Heston model',k:'python volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/heston/blob/main/heston.ipynb'},

@@ -1,0 +1,14 @@
+{
+  "floor": "floor.png",
+  "wall": "wall.png",
+  "player.idle": "player.png",
+  "potion.idle": "potion.png",
+  "exit.idle": "exit.png",
+  "sphinx": "sphinx.svg",
+  "enemy.horizontal": "enemy-horizontal.svg",
+  "enemy.vertical": "enemy-vertical.svg",
+  "enemy.chaser": "enemy-chaser.svg",
+  "actor.fake": "actor-fake.svg",
+  "star": "star.svg",
+  "player.invincible": "player-invincible.svg"
+}

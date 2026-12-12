@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c111b">
+  <title>The ruins of Astraea · Gridworld</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<nav class="site-bar"><a id="site-back" href="../projets.html#gridworld">← Retour au site</a><span id="engine-status" data-state="loading" role="status"></span></nav>
+<style>
+  .site-bar{max-width:1280px;margin:-14px auto 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em}
+  .site-bar a{color:var(--gold);text-decoration:none;text-transform:uppercase;letter-spacing:.08em}
+  .site-bar a:hover{text-decoration:underline}
+  #engine-status{color:var(--muted)}
+  #engine-status[data-state=ready]{color:var(--mint)}
+  #engine-status[data-state=failed]{color:#f08a7e}
+  .credit{max-width:1280px;margin:14px auto 0;font-size:12px;color:var(--muted)}
+</style>
+  <main id="game"></main>
+  <details class="connection-settings" hidden>
+    <summary>API connection</summary>
+    <form id="connection-form"><label for="api-url">API base URL <span>(leave empty for the same origin)</span></label><div><input id="api-url" name="api" type="url" placeholder="http://127.0.0.1:8000" autocomplete="url"><button type="submit">Connect</button></div><p id="connection-note">The supplied local server can proxy requests to your Python API.</p></form>
+  </details>
+  <p class="demo-note" id="demo-note" hidden>Teacher demo · This sample world runs in the separate Node demo server. <a href="preview.html">Browse state fixtures</a>.</p>
+  <p class="credit"><span data-lang="fr">Rendu navigateur fourni par le cours. Le moteur, l’API Flask et les niveaux de l’équipe Gridworld tournent dans votre navigateur avec Pyodide&nbsp;; hors ligne, l’énigme du sphinx est tirée d’une liste au lieu d’être écrite par un LLM.</span><span data-lang="en" hidden>Browser renderer supplied by the course. The Gridworld team’s engine, Flask API and levels run in your browser with Pyodide; offline, the sphinx’s riddle comes from a list instead of being written by an LLM.</span></p>
+  <noscript>This renderer needs JavaScript enabled.</noscript>
+</body>
+</html>
