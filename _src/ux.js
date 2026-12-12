@@ -182,7 +182,7 @@
   var mac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||'');
   doc.querySelectorAll('.kbar kbd').forEach(function(k){k.textContent=mac?'⌘K':'Ctrl K'});
   var home=!!doc.getElementById('parcours');
-  function sec(id){return home?'#'+id:'/#'+id}
+  function sec(id){return home?'#'+id:'/accueil.html#'+id}
   var GROUPS={s:['Sections','Sections'],p:['Pages','Pages'],d:['Documents et liens','Documents and links'],a:['Actions','Actions']};
   var items=[
     {g:'s',i:'#',fr:'Parcours',en:'Timeline',k:'frise',href:sec('parcours')},
@@ -192,7 +192,8 @@
     {g:'s',i:'#',fr:'Expérience',en:'Experience',k:'stages internships airbus dmae',href:sec('experience')},
     {g:'s',i:'#',fr:'Formation',en:'Education',k:'insa diplome degree',href:sec('formation')},
     {g:'s',i:'#',fr:'Au-delà des études',en:'Beyond studies',k:'eloquence handball',href:sec('plus')},
-    {g:'p',i:'→',fr:'Accueil',en:'Home',href:'/'},
+    {g:'p',i:'→',fr:"L'essentiel en une minute",en:'At a glance, in one minute',k:'premiere page couverture first cover start',href:'/'},
+    {g:'p',i:'→',fr:'Accueil',en:'Home',href:'/accueil.html'},
     {g:'p',i:'→',fr:'Stage : ce que je peux vous apporter',en:'Internship: what I can bring you',k:'stage internship',href:'/stage.html'},
     {g:'p',i:'→',fr:'Tous les projets en détail',en:'All projects in detail',href:'/projets.html'},
     {g:'p',i:'→',fr:'Toutes les compétences',en:'All skills',href:'/competences.html'},
