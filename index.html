@@ -47,7 +47,7 @@
   <div class="cover-in">
     <a class="status" href="#ch-stage"><span class="live" aria-hidden="true"></span><span lang="fr">Disponible pour un stage · <span class="nw">juin → sept. 2027</span></span><span lang="en">Available for an internship · <span class="nw">June → Sept. 2027</span></span></a>
     <h1><span class="w"><span>Marius</span></span> <span class="w"><span>Rorive</span></span></h1>
-    <p class="where"><span lang="fr">Élève ingénieur en 4ᵉ année de mathématiques appliquées à l'INSA&nbsp;Toulouse</span><span lang="en">4th-year applied mathematics engineering student at INSA&nbsp;Toulouse</span></p>
+    <p class="where"><span lang="fr"><span data-born="2006-03">20</span>&nbsp;ans, élève ingénieur en 4ᵉ année de mathématiques appliquées à l'INSA&nbsp;Toulouse</span><span lang="en"><span data-born="2006-03">20</span>&nbsp;years old, 4th-year applied mathematics engineering student at INSA&nbsp;Toulouse</span></p>
     <p class="cover-lead"><span lang="fr">L'essentiel en une minute&nbsp;: mon parcours, mes projets, mes compétences et le stage que je cherche. Tout le détail est sur le site.</span><span lang="en">The essentials in one minute: my background, my projects, my skills and the internship I am looking for. The full details are on the site.</span></p>
     <div class="cta">
       <a class="btn primary" href="accueil.html"><span lang="fr">Entrer sur le site</span><span lang="en">Enter the site</span><span aria-hidden="true">→</span></a>
@@ -253,6 +253,14 @@
     if(!a||!navigator.clipboard||!window.isSecureContext)return;
     var addr=decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
     navigator.clipboard.writeText(addr).then(function(){say(tr('Adresse copiée : ','Address copied: ')+addr)},function(){});
+  });
+
+  // an age written in a page stays right: data-born holds the year and the month of birth only (the day is left out on
+  // purpose), so the age goes up at the start of the month that follows the birthday
+  doc.querySelectorAll('[data-born]').forEach(function(el){
+    var born=el.getAttribute('data-born').split('-'),now=new Date();
+    var age=now.getFullYear()-(+born[0])-(now.getMonth()+1<=+born[1]?1:0);
+    if(age>0&&age<120)el.textContent=age;
   });
 
   // Pages menu: opens on hover, but also on a tap or with the keyboard; Escape or a click outside closes it

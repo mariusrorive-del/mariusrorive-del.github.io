@@ -347,6 +347,14 @@
     navigator.clipboard.writeText(addr).then(function(){say(tr('Adresse copiée : ','Address copied: ')+addr)},function(){});
   });
 
+  // an age written in a page stays right: data-born holds the year and the month of birth only (the day is left out on
+  // purpose), so the age goes up at the start of the month that follows the birthday
+  doc.querySelectorAll('[data-born]').forEach(function(el){
+    var born=el.getAttribute('data-born').split('-'),now=new Date();
+    var age=now.getFullYear()-(+born[0])-(now.getMonth()+1<=+born[1]?1:0);
+    if(age>0&&age<120)el.textContent=age;
+  });
+
   // Pages menu: opens on hover, but also on a tap or with the keyboard; Escape or a click outside closes it
   var dd=doc.querySelector('.dd'),dt=dd&&dd.querySelector('.dd-t');
   if(dt){
