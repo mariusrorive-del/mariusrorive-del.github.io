@@ -201,8 +201,8 @@ h2{font:600 clamp(32px,4.4vw,54px)/1.02 var(--display);letter-spacing:-.04em;mar
 .card h3{font:600 25px/1.1 var(--display);letter-spacing:-.03em;margin:12px 0 10px}
 /* a card that opens its project (ux.js): the whole card answers, its title says where it goes */
 .card[data-href]{cursor:pointer}
-.card h3 .go{color:inherit;transition:color .2s}
-.card h3 .go:hover,.card[data-href]:hover h3 .go{color:var(--accent-ink);text-decoration:none}
+.card h3 .title-link{color:inherit;transition:color .2s}
+.card h3 .title-link:hover,.card[data-href]:hover h3 .title-link{color:var(--accent-ink);text-decoration:none}
 .ch .row[data-href]{cursor:pointer}
 .card p{color:var(--ink-2);font-size:15.5px;line-height:1.55}
 .card p b{color:var(--ink);font-weight:600}
@@ -596,10 +596,10 @@ html:not(.js) .auto{display:none}
   ::view-transition-new(root){animation-name:wipe-on;animation-delay:.06s}
   html:active-view-transition-type(back)::view-transition-old(root){animation-name:wipe-off-back}
   html:active-view-transition-type(back)::view-transition-new(root){animation-name:wipe-on-back}
-  .leaving::after,.go::after{content:"";position:fixed;inset:0;z-index:9;background:var(--sweep);pointer-events:none}
-  .leaving::after{animation:curtain-in .26s cubic-bezier(.65,0,.35,1) both}
-  .go::after{animation:curtain-out .5s cubic-bezier(.65,0,.35,1) .05s both}
-  .go body>:not(nav){animation:page-in .62s cubic-bezier(.16,1,.3,1) both}
+  html.leaving::after,html.go::after{content:"";position:fixed;inset:0;z-index:9;background:var(--sweep);pointer-events:none}
+  html.leaving::after{animation:curtain-in .26s cubic-bezier(.65,0,.35,1) both}
+  html.go::after{animation:curtain-out .5s cubic-bezier(.65,0,.35,1) .05s both}
+  html.go body>:not(nav){animation:page-in .62s cubic-bezier(.16,1,.3,1) both}
 }
 /* both ends are inset() shapes: from "none" the clip would jump instead of sliding */
 @keyframes wipe-off{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
