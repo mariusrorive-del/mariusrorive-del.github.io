@@ -37,6 +37,21 @@ The portfolio of **Marius Rorive**, 4th-year applied mathematics engineering stu
   </tr>
 </table>
 
+## The projects
+
+| | Project | In short | See |
+| :-- | :-- | :-- | :-- |
+| Ongoing | **[VerifAI](https://mariusrorive-del.github.io/projets.html#verifai)**<br><sub>personal</sub> | Formal verification of C functions assisted by an LLM: the model writes the specifications, the Z3 solver proves them or returns a counterexample | [Presentation](https://mariusrorive-del.github.io/ia.html#verifai) |
+| | **[Mini-LLM](https://mariusrorive-del.github.io/projets.html#mini-llm)**<br><sub>personal</sub> | A small GPT-style language model, written by hand in PyTorch and trained from scratch | [Code](https://github.com/mariusrorive-del/mini-llm) |
+| Applied mathematics | **[Simulated annealing](https://mariusrorive-del.github.io/projets.html#recuit)**<br><sub>INSA · with Khanh-Hoang Duong</sub> | The travelling salesman by a Markov chain that is slowly cooled | [Summary](https://mariusrorive-del.github.io/resume-recuit-simule-en.pdf) · [Report, in French](https://mariusrorive-del.github.io/rapport-recuit-simule.pdf) |
+| | **[Derivatives pricing](https://mariusrorive-del.github.io/projets.html#pricing)**<br><sub>INSA · with Meryem Es-Serghini and Lobna Kadire</sub> | From the binomial model to Black–Scholes, then to Heston | [Summary](https://mariusrorive-del.github.io/synthese-finance-en.pdf) |
+| | **[Heston model](https://mariusrorive-del.github.io/projets.html#heston)**<br><sub>personal</sub> | Simulation, a call priced by two methods that agree to within 0.1%, volatility smile | [Notebook](https://github.com/mariusrorive-del/heston) |
+| | **[Data analysis](https://mariusrorive-del.github.io/projets.html#stats)**<br><sub>INSA · with Nordine Ben Omar and Emmanuel-Prince Kamana</sub> | Typical profiles among 973 gym members: descriptive statistics, PCA and clustering in R | [Summary, in French](https://mariusrorive-del.github.io/resume-analyse-donnees.pdf) |
+| Software | **[Gridworld](https://mariusrorive-del.github.io/projets.html#gridworld)**<br><sub>INSA · team of 7</sub> | Grid game in Python: pull requests, code review, tests and continuous integration | [Play](https://mariusrorive-del.github.io/gridworld/) · [Code](https://github.com/mariusrorive-del/INSA_PROJECT_GRIDWORLD) |
+| | **[Database and web app](https://mariusrorive-del.github.io/projets.html#web)**<br><sub>personal</sub> | A relational database and the site built on it, in Django and PHP, deployed and hosted | |
+| Other | **[Hydrogen in aviation](https://mariusrorive-del.github.io/projets.html#hydrogene)**<br><sub>Airbus · 2022</sub> | How hydrogen could be integrated into airliners: a study written and presented | |
+| | **[Weather balloon](https://mariusrorive-del.github.io/projets.html#ballon)**<br><sub>CNRS</sub> | A stratospheric balloon experiment | |
+
 ## The pages
 
 | Page | What it holds |

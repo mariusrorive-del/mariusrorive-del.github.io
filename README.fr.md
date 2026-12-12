@@ -37,6 +37,21 @@ Le portfolio de **Marius Rorive**, élève ingénieur en 4ᵉ année de mathéma
   </tr>
 </table>
 
+## Les projets
+
+| | Projet | En bref | Voir |
+| :-- | :-- | :-- | :-- |
+| En cours | **[VerifAI](https://mariusrorive-del.github.io/projets.html#verifai)**<br><sub>personnel</sub> | Vérification formelle de fonctions C assistée par un LLM : le modèle rédige les spécifications, le solveur Z3 les prouve ou renvoie un contre-exemple | [Présentation](https://mariusrorive-del.github.io/ia.html#verifai) |
+| | **[Mini-LLM](https://mariusrorive-del.github.io/projets.html#mini-llm)**<br><sub>personnel</sub> | Un petit modèle de langage de type GPT, écrit à la main en PyTorch et entraîné depuis zéro | [Code](https://github.com/mariusrorive-del/mini-llm) |
+| Mathématiques appliquées | **[Recuit simulé](https://mariusrorive-del.github.io/projets.html#recuit)**<br><sub>INSA · avec Khanh-Hoang Duong</sub> | Le voyageur de commerce par une chaîne de Markov qu'on refroidit peu à peu | [Résumé](https://mariusrorive-del.github.io/resume-recuit-simule.pdf) · [Rapport](https://mariusrorive-del.github.io/rapport-recuit-simule.pdf) |
+| | **[Pricing de produits dérivés](https://mariusrorive-del.github.io/projets.html#pricing)**<br><sub>INSA · avec Meryem Es-Serghini et Lobna Kadire</sub> | Du modèle binomial à Black–Scholes, puis à Heston | [Synthèse](https://mariusrorive-del.github.io/synthese-finance.pdf) |
+| | **[Modèle de Heston](https://mariusrorive-del.github.io/projets.html#heston)**<br><sub>personnel</sub> | Simulation, prix d'un call par deux méthodes qui s'accordent à 0,1 % près, smile de volatilité | [Notebook](https://github.com/mariusrorive-del/heston) |
+| | **[Analyse de données](https://mariusrorive-del.github.io/projets.html#stats)**<br><sub>INSA · avec Nordine Ben Omar et Emmanuel-Prince Kamana</sub> | Les profils types de 973 adhérents d'une salle de sport : statistiques descriptives, ACP et classification en R | [Résumé](https://mariusrorive-del.github.io/resume-analyse-donnees.pdf) |
+| Logiciel | **[Gridworld](https://mariusrorive-del.github.io/projets.html#gridworld)**<br><sub>INSA · à sept</sub> | Jeu sur grille en Python : pull requests, revue de code, tests et intégration continue | [Jouer](https://mariusrorive-del.github.io/gridworld/) · [Code](https://github.com/mariusrorive-del/INSA_PROJECT_GRIDWORLD) |
+| | **[Base de données et site web](https://mariusrorive-del.github.io/projets.html#web)**<br><sub>personnel</sub> | Une base relationnelle et le site qui va avec, en Django et en PHP, déployé et hébergé | |
+| Autres | **[L'hydrogène dans l'aviation](https://mariusrorive-del.github.io/projets.html#hydrogene)**<br><sub>Airbus · 2022</sub> | Comment intégrer l'hydrogène dans les avions de ligne : une étude rédigée et présentée | |
+| | **[Ballon-sonde](https://mariusrorive-del.github.io/projets.html#ballon)**<br><sub>CNRS</sub> | Une expérience de ballon stratosphérique | |
+
 ## Les pages
 
 | Page | Ce qu'on y trouve |
