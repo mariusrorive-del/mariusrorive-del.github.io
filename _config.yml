@@ -1,0 +1,2 @@
+# The site is plain HTML. These files are for the repository page on GitHub, not for the site.
+exclude: [README.md, README.fr.md]
