@@ -188,6 +188,7 @@
     {g:'s',i:'#',fr:'Parcours',en:'Timeline',k:'frise',href:sec('parcours')},
     {g:'s',i:'#',fr:'Projets',en:'Projects',href:sec('projets')},
     {g:'s',i:'▶',fr:'Démo : le voyageur de commerce',en:'Demo: the travelling salesman',k:'tsp recuit simule annealing',href:sec('tsp')},
+    {g:'s',i:'▶',fr:"Démo : l'arbre binomial face à Black–Scholes",en:'Demo: the binomial tree against Black–Scholes',k:'pricing options derives derivatives cox ross rubinstein crr',href:sec('crr')},
     {g:'s',i:'#',fr:'Compétences',en:'Skills',href:sec('competences')},
     {g:'s',i:'#',fr:'Expérience',en:'Experience',k:'stages internships airbus dmae',href:sec('experience')},
     {g:'s',i:'#',fr:'Formation',en:'Education',k:'insa diplome degree',href:sec('formation')},

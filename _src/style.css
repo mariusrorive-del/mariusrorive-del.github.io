@@ -222,7 +222,7 @@ details li::marker{color:var(--accent)}
 .tour polygon{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
 .tour g circle{fill:var(--ink)}
 .tour .start{fill:none;stroke:var(--accent);stroke-width:2}
-.tsp{width:300px;flex:none;margin:0;text-align:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+.tsp,.crr{width:300px;flex:none;margin:0;text-align:center;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
 .tsp .tour{width:100%;display:block}
 .tsp-read{font:400 11.5px/1.4 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums;margin-top:8px}
@@ -231,7 +231,21 @@ details li::marker{color:var(--accent)}
 .tsp-ctrl button:hover{border-color:var(--ink)}
 .tsp-ctrl button[data-act="run"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .tsp-ctrl button[data-act="run"]:hover{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
-.tsp figcaption{font:400 11px/1.4 var(--mono);color:var(--ink-3);margin-top:10px}
+.tsp figcaption,.crr figcaption{font:400 11px/1.4 var(--mono);color:var(--ink-3);margin-top:10px}
+/* derivatives pricing, live: the binomial tree against Black–Scholes (crr.js) */
+.crr .cv{display:block;width:100%;height:auto;overflow:visible}
+.cv .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.cv .ax{stroke:var(--ink-3);stroke-width:1;opacity:.6}
+.cv .bs{stroke:var(--ink-2);stroke-width:1.3;stroke-dasharray:5 4}
+.cv .env{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:1.5 3;opacity:.6}
+.cv .zz{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linejoin:round}
+.cv .pt{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.cv text{font:500 9.5px var(--mono);fill:var(--ink-3)}
+.cv .bsl{fill:var(--ink-2)}
+.cv .el{fill:var(--accent-ink)}
+.crr-n{display:flex;align-items:center;gap:10px;margin-top:10px;font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.crr-n input{flex:1;min-width:0;accent-color:var(--accent);cursor:pointer}
+.card.s4 > .crr{width:clamp(260px,44%,300px)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
 .toc a{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;transition:border-color .2s}
 .toc a:hover{text-decoration:none;border-color:var(--ink)}
@@ -663,7 +677,8 @@ main:focus,[tabindex="-1"]:focus{outline:none}
   .item .head h3{font-size:20px}
   .pwith{grid-template-columns:1fr}
   .card.feature{flex-direction:column-reverse;align-items:stretch;padding:24px}
-  .tsp{width:100%;max-width:320px;margin:0 auto}
+  .tsp,.crr{width:100%;max-width:320px;margin:0 auto}
+  .card.s4 > .crr{width:clamp(260px,44%,300px);margin:0}
   .skills{grid-template-columns:1fr 1fr}
   .tiles,.topics{grid-template-columns:1fr}
   .tile.wide{display:block}
@@ -674,6 +689,7 @@ main:focus,[tabindex="-1"]:focus{outline:none}
   .grid{grid-template-columns:1fr}
   .card.s4{flex-direction:column-reverse;align-items:stretch;gap:0}
   .card.s4 > .fig{width:100%;max-width:330px;margin:-2px 0 24px}
+  .card.s4 > .crr{width:100%;max-width:340px;margin:0 auto 24px}
   .grid > .card.s4{grid-column:auto}
   .card{padding:24px}
 }
