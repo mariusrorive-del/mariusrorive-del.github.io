@@ -457,6 +457,22 @@ html:not(.js) .fil span{transform:none}
 .ch .now .what b{font-weight:600}
 .ch .now .what a b{color:inherit}
 .ch .cta{justify-content:flex-start;margin-top:28px}
+/* the schools and internship places, each with its logo (initials when there is none, as on the home page) */
+.ch .org{display:flex;align-items:center;gap:12px}
+.ch .org .logo{width:40px;height:40px;flex:none;border:1px solid var(--line);border-radius:10px;padding:5px;object-fit:contain;background:#fff}
+.ch .org .logo.ini{display:flex;align-items:center;justify-content:center;padding:0;font:600 12px var(--mono);color:var(--ink-2);background:var(--card)}
+.ch .org b{font:600 19px/1.25 var(--display);letter-spacing:-.02em}
+.ch .org-d{margin-top:8px;font-size:17px;line-height:1.55;color:var(--ink-2)}
+/* the end of the page leads into the site: the bar fills as the bottom comes near, then the site opens (cover.js) */
+.fin{display:flex;align-items:center;min-height:calc(100vh - 57px);min-height:calc(100svh - 57px)}
+.fin .wrap{width:100%}
+.auto{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:34px}
+.auto-bar{display:block;width:200px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.auto-bar span{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--q,0))}
+.auto-t{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3)}
+.auto-t .t2,.fin.full .auto-t .t1{display:none}
+.fin.full .auto-t .t2{display:inline;color:var(--accent-ink)}
+html:not(.js) .auto{display:none}
 @media (prefers-reduced-motion:no-preference){
   .ch.on .ch-k::after{animation:dot-ping 1s cubic-bezier(.2,.8,.2,1) both}
   .cue::after{animation:cue 2.2s cubic-bezier(.65,0,.35,1) infinite}
