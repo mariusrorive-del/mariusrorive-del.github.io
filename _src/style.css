@@ -199,29 +199,11 @@ h2{font:600 clamp(32px,4.4vw,54px)/1.02 var(--display);letter-spacing:-.04em;mar
 .kicker{display:flex;align-items:center;gap:9px;font:500 11px/1.35 var(--mono);color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em}
 .kicker::before{content:"";width:6px;height:6px;background:var(--accent);flex:none}
 .card h3{font:600 25px/1.1 var(--display);letter-spacing:-.03em;margin:12px 0 10px}
-/* a project that opens on a click (ux.js) turns blue as a whole under the pointer, its text and drawing in the colours
-   of the blue buttons; the live demos inside keep their own light frame */
-.card[data-href]{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .2s,background-color .2s,color .2s}
-.card[data-href]:hover{background-color:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.card[data-href]:hover::before{opacity:0}
-.card h3 .go{color:inherit}
-.card h3 .go:hover{text-decoration:none}
-.card[data-href]:hover :is(h3,.go,p b,summary,.more,.kicker){color:var(--on-accent)}
-.card[data-href]:hover :is(p,details ul,.chip){color:color-mix(in srgb,var(--on-accent) 86%,transparent)}
-.card[data-href]:hover summary::after,.card[data-href]:hover li::marker{color:var(--on-accent)}
-.card[data-href]:hover .kicker::before{background:var(--on-accent)}
-.card[data-href]:hover .chip{border-color:color-mix(in srgb,var(--on-accent) 45%,transparent)}
-.card[data-href]:hover .chip[data-fr]:hover,.card[data-href]:hover .chip[data-fr][aria-describedby]{border-color:var(--on-accent);color:var(--on-accent)}
-.card[data-href]:hover .fig{color:color-mix(in srgb,var(--on-accent) 75%,transparent)}
-.card[data-href]:hover .fig :is(.a,.ink){stroke:var(--on-accent)}
-.card[data-href]:hover .fig :is(.af,.hl,.at,.lg){fill:var(--on-accent)}
-.card[data-href]:hover .fig .bg{fill:var(--accent)}
-.card[data-href]:hover .fig text{fill:color-mix(in srgb,var(--on-accent) 80%,transparent)}
-/* the same on the first page, for a project line: a blue block that spills a little around the line */
-.ch .row[data-href]{cursor:pointer;border-radius:2px;transition:background-color .2s,box-shadow .2s,color .2s,border-color .2s}
-.ch .row[data-href]:hover{background-color:var(--accent);box-shadow:0 0 0 12px var(--accent);border-bottom-color:var(--accent)}
-.ch .row[data-href]:hover :is(.when,.what,a,b){color:var(--on-accent)}
-@media (prefers-reduced-motion:reduce){.card[data-href],.ch .row[data-href]{transition:none}}
+/* a card that opens its project (ux.js): the whole card answers, its title says where it goes */
+.card[data-href]{cursor:pointer}
+.card h3 .go{color:inherit;transition:color .2s}
+.card h3 .go:hover,.card[data-href]:hover h3 .go{color:var(--accent-ink);text-decoration:none}
+.ch .row[data-href]{cursor:pointer}
 .card p{color:var(--ink-2);font-size:15.5px;line-height:1.55}
 .card p b{color:var(--ink);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:22px}
