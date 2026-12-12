@@ -40,6 +40,18 @@
   })();
   ready.catch(function (error) { say(T.failed + error.message, 'failed'); });
 
+  // The renderer reads the keys pressed inside the game. Keys pressed while nothing has the focus (on arrival, or after a
+  // click elsewhere) would only scroll the page: they are handed to the game, which keeps the focus from then on.
+  document.addEventListener('keydown', function (e) {
+    if ((e.target !== document.body && e.target !== document.documentElement) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!/^(Arrow(Up|Down|Left|Right)|[zqsdZQSD ]|Escape)$/.test(e.key)) return;
+    var game = document.querySelector('.gridworld .viewport');
+    if (!game) return;
+    e.preventDefault();
+    game.focus({preventScroll: true});
+    game.dispatchEvent(new KeyboardEvent('keydown', {key: e.key, code: e.code, repeat: e.repeat, bubbles: true, cancelable: true}));
+  });
+
   window.fetch = async function (input, init) {
     var url = new URL(typeof input === 'string' ? input : input.url, location.href);
     var m = url.origin === location.origin && url.pathname.match(/\/api\/(state|actions|answer|cancel)$/);

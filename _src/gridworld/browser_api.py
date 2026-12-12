@@ -3,8 +3,10 @@
 The team's engine and its HTTP API (gridworld/web_support.py, a Flask app) run in the visitor's browser through
 Pyodide. engine.js hands them the requests that the course's web renderer sends to /api/..., in place of a server.
 A page with no server needs three additions, made here without changing the team's code:
-- the levels follow one another: after a victory or a defeat, the next move loads the next level or the same one
-  again, and the Quit key restarts the level, since a closed game could not be reopened from the page;
+- the levels follow one another: a moment after a victory the next level starts by itself (a moment after a defeat,
+  the same level again; a move gets there at once), and the Quit key restarts the level, since a closed game could
+  not be reopened from the page. The change goes through the team's own route, POST /api/actions, so that the
+  renderer receives it as any other new state;
 - the sphinx asks riddles from a fixed list and checks the answer itself, because its LLM (Ollama) runs on a computer,
   not in a browser. The riddles follow the team's prompt (a familiar household object, two literal clues), an answer
   is accepted in English or in French, and each wrong answer gets a new hint, as the LLM judge was asked to do;
@@ -13,6 +15,7 @@ A page with no server needs three additions, made here without changing the team
 import json
 import random
 import re
+import time
 import unicodedata
 
 from gridworld import web_support
@@ -118,18 +121,25 @@ class InlineThread:
 
 web_support.Thread = InlineThread
 current = 0
+ended_at = None          # when the current level was won or lost
+PAUSE = {"won": 1.4, "lost": 1.8}   # seconds to see the victory or the defeat before the game moves on
 
 
 def victory_message() -> str:
     if current + 1 < len(LEVELS):
-        return f"Victory! Make any move to go to level {current + 2}."
-    return f"Victory! All {len(LEVELS)} levels cleared. Make any move to start again."
+        return f"Victory! On to level {current + 2}…"
+    return f"Victory! All {len(LEVELS)} levels cleared. Back to level 1…"
+
+
+def ended() -> None:
+    global ended_at
+    ended_at = time.monotonic()
 
 
 def start_level(engine: Engine, index: int) -> None:
     """Load a level into the same engine, so that the API keeps its session and the renderer simply sees a new state."""
-    global current
-    current = index
+    global current, ended_at
+    current, ended_at = index, None
     path, intro = LEVELS[index]
     engine.__init__(Level.load(path), engine.controller, engine.renderer)
     if engine.level.get_sphinx() is not None:          # as web_support.launch() does for a sphinx level
@@ -146,8 +156,10 @@ def play_action(engine: Engine, action: str):
         engine_action(engine, action)
         if engine.status == "won":
             engine.message = victory_message()
+            ended()
         elif engine.status == "lost":
-            engine.message = "Game over! Make any move to try again."
+            engine.message = "Game over! The level starts again…"
+            ended()
     return read_state(engine)
 
 
@@ -158,6 +170,7 @@ def apply_sphinx_verdict(self, verdict: dict) -> None:
     _apply_verdict(self, verdict)
     if self.status == "won":
         self.message = victory_message()
+        ended()
 
 
 Engine.apply_sphinx_verdict = apply_sphinx_verdict
@@ -169,6 +182,9 @@ client = web_support.build_app(engine, read_state, play_action).test_client()
 
 def handle(method: str, path: str, body: str, content_type: str) -> str:
     """One HTTP request from the renderer, answered by the team's Flask app: returns [status, JSON text]."""
+    if ended_at is not None and engine.status in PAUSE and time.monotonic() - ended_at >= PAUSE[engine.status]:
+        # the renderer polls the state several times a second: the first poll after the pause moves the game on
+        client.post("/api/actions", json={"action": "wait"})
     if method == "POST":
         response = client.post(path, data=body, content_type=content_type or None)
     else:
