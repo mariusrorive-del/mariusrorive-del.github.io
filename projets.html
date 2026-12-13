@@ -294,6 +294,98 @@
         </div>
       </div>
 
+      <div class="item rv" id="markov">
+        <div class="when"><span lang="fr">Projet personnel<span class="sep"> · </span><br>décembre 2026</span><span lang="en">Personal project<span class="sep"> · </span><br>December 2026</span></div>
+        <div>
+          <div class="head"><h3><span lang="fr">Régimes de marché et chaînes de Markov</span><span lang="en">Market regimes and Markov chains</span></h3></div>
+          <div class="role"><span lang="fr">L'effet des <b>annonces tarifaires</b> sur les marchés</span><span lang="en">The effect of <b>tariff announcements</b> on markets</span></div>
+          <p class="desc"><span lang="fr">Un marché qui passe d'un régime à l'autre (stable, incertitude, forte volatilité, stabilisation) selon une <b>chaîne de Markov</b> dont les transitions dépendent des annonces&nbsp;: combien de temps dure une crise, et combien en faut-il pour <b>revenir au calme</b>&nbsp;?</span><span lang="en">A market that moves between regimes (stable, uncertainty, high volatility, stabilization) following a <b>Markov chain</b> whose transitions depend on announcements: how long does a crisis last, and how long does it take to <b>get back to calm</b>?</span></p>
+          <ul lang="fr"><li>Matrice de transition de référence, avec des transitions interdites&nbsp;: pas de retour direct de la crise au calme</li><li>Deux façons d'intégrer les annonces&nbsp;: changer de matrice (chaîne contrôlée), ou un logit multinomial dont les probabilités varient avec l'intensité de l'annonce</li><li>Distribution stationnaire et temps moyen de retour au calme, vérifiés par Monte-Carlo</li><li>Simulation d'un scénario d'annonces sur 120&nbsp;séances</li></ul>
+          <ul lang="en"><li>Reference transition matrix, with forbidden transitions: no direct return from crisis to calm</li><li>Two ways to bring in announcements: switching matrices (a controlled chain), or a multinomial logit whose probabilities vary with the strength of the announcement</li><li>Stationary distribution and mean time back to calm, checked by Monte Carlo</li><li>Simulation of a sequence of announcements over 120&nbsp;trading days</li></ul>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><span lang="fr">En période de tensions tarifaires, le marché passe <b>41,9&nbsp;%</b> du temps en forte volatilité, contre 5,7&nbsp;% en temps calme, et met <b>17&nbsp;jours</b> en moyenne pour en sortir, contre 5,6</span><span lang="en">Under tariff tensions, the market spends <b>41.9%</b> of the time in high volatility, against 5.7% in calm times, and takes <b>17&nbsp;days</b> on average to get out of it, against 5.6</span></p>
+          <details class="proto"><summary><span lang="fr">Protocole et validation</span><span lang="en">Method and validation</span></summary>
+            <div class="pv" lang="fr">
+              <p class="pv-h">Modèle</p>
+              <dl>
+                <dt>E<sub>1</sub> … E<sub>4</sub></dt><dd>marché stable, incertitude, forte volatilité, stabilisation</dd>
+                <dt>p<sub>31</sub>&nbsp;=&nbsp;p<sub>14</sub>&nbsp;=&nbsp;0</dt><dd>transitions interdites&nbsp;: une crise passe toujours par l'incertitude ou la stabilisation avant le calme</dd>
+                <dt>P<sup>(0)</sup>, P<sup>choc</sup></dt><dd>matrices du régime calme et du régime de tensions tarifaires (approche A)</dd>
+                <dt>α<sub>ij</sub>&nbsp;=&nbsp;ln&nbsp;p<sup>(0)</sup><sub>ij</sub></dt><dd>logit multinomial (approche B)&nbsp;: sans annonce (A&nbsp;=&nbsp;0), on retrouve exactement P<sup>(0)</sup>&nbsp;; les β<sub>ij</sub> règlent l'effet d'une annonce d'intensité A</dd>
+              </dl>
+              <p class="pv-h">Régime calme et tensions tarifaires</p>
+              <table>
+                <thead><tr><th scope="col">Indicateur</th><th scope="col">Calme</th><th scope="col">Tensions</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Temps passé en marché stable, π<sub>1</sub></th><td>69,9&nbsp;%</td><td>17,7&nbsp;%</td></tr>
+                  <tr><th scope="row">Temps passé en forte volatilité, π<sub>3</sub></th><td>5,7&nbsp;%</td><td>41,9&nbsp;%</td></tr>
+                  <tr><th scope="row">Durée moyenne d'une crise, 1/(1&nbsp;−&nbsp;p<sub>33</sub>)</th><td>2,0&nbsp;j</td><td>3,3&nbsp;j</td></tr>
+                  <tr><th scope="row">Temps moyen de retour au calme, m<sub>31</sub></th><td>5,6&nbsp;j</td><td>17,0&nbsp;j</td></tr>
+                </tbody>
+              </table>
+              <p class="pv-h">Selon l'intensité de l'annonce (approche B)</p>
+              <table>
+                <thead><tr><th scope="col">Annonce</th><th scope="col">π<sub>3</sub></th><th scope="col">m<sub>31</sub></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">A&nbsp;=&nbsp;−1, apaisement</th><td>0,6&nbsp;%</td><td>3,3&nbsp;j</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;0, sans annonce</th><td>5,7&nbsp;%</td><td>5,6&nbsp;j</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;1</th><td>40,0&nbsp;%</td><td>16,0&nbsp;j</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;1,5</th><td>65,8&nbsp;%</td><td>37,2&nbsp;j</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;2, annonce agressive</th><td>82,6&nbsp;%</td><td>105,2&nbsp;j</td></tr>
+                </tbody>
+              </table>
+              <p>L'effet est <b>fortement non linéaire</b>&nbsp;: au-delà de A&nbsp;=&nbsp;1, p<sub>33</sub> se rapproche de 1 et le retour au calme s'allonge très vite. À l'inverse, même une annonce d'apaisement ne fait pas descendre m<sub>31</sub> sous 3&nbsp;jours, puisque la crise ne peut pas revenir directement au calme.</p>
+              <p class="pv-h">Contrôles</p>
+              <ul>
+                <li><b>Monte-Carlo</b>&nbsp;: sur une trajectoire de 200&nbsp;000 pas, la part de temps passée dans chaque état s'écarte d'au plus 0,5&nbsp;point de la distribution stationnaire calculée, dans les deux régimes (théorème ergodique).</li>
+                <li><b>Cohérence des deux approches</b>&nbsp;: le logit à A&nbsp;=&nbsp;1 redonne presque le régime de tensions (π<sub>3</sub>&nbsp;=&nbsp;40,0&nbsp;% contre 41,9&nbsp;%, m<sub>31</sub>&nbsp;=&nbsp;16,0 contre 17,0&nbsp;jours).</li>
+                <li><b>Matrices</b>&nbsp;: chaque ligne somme à 1, et le logit à A&nbsp;=&nbsp;0 redonne P<sup>(0)</sup>&nbsp;; les deux sont vérifiés dans le notebook.</li>
+              </ul>
+              <p>Limite assumée&nbsp;: les matrices et les coefficients sont fixés à la main pour illustrer le mécanisme, et non estimés sur des données. Dans ce modèle, une annonce n'a plus d'effet dès qu'elle prend fin&nbsp;; une moyenne mobile des annonces récentes donnerait au marché une mémoire des chocs.</p>
+            </div>
+            <div class="pv" lang="en">
+              <p class="pv-h">Model</p>
+              <dl>
+                <dt>E<sub>1</sub> … E<sub>4</sub></dt><dd>stable market, uncertainty, high volatility, stabilization</dd>
+                <dt>p<sub>31</sub>&nbsp;=&nbsp;p<sub>14</sub>&nbsp;=&nbsp;0</dt><dd>forbidden transitions: a crisis always goes through uncertainty or stabilization before calm</dd>
+                <dt>P<sup>(0)</sup>, P<sup>shock</sup></dt><dd>matrices of the calm regime and of the tariff-tension regime (approach A)</dd>
+                <dt>α<sub>ij</sub>&nbsp;=&nbsp;ln&nbsp;p<sup>(0)</sup><sub>ij</sub></dt><dd>multinomial logit (approach B): with no announcement (A&nbsp;=&nbsp;0) it gives back P<sup>(0)</sup> exactly; the β<sub>ij</sub> set the effect of an announcement of strength A</dd>
+              </dl>
+              <p class="pv-h">Calm regime and tariff tensions</p>
+              <table>
+                <thead><tr><th scope="col">Indicator</th><th scope="col">Calm</th><th scope="col">Tensions</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Time spent in a stable market, π<sub>1</sub></th><td>69.9%</td><td>17.7%</td></tr>
+                  <tr><th scope="row">Time spent in high volatility, π<sub>3</sub></th><td>5.7%</td><td>41.9%</td></tr>
+                  <tr><th scope="row">Mean length of a crisis, 1/(1&nbsp;−&nbsp;p<sub>33</sub>)</th><td>2.0&nbsp;d</td><td>3.3&nbsp;d</td></tr>
+                  <tr><th scope="row">Mean time back to calm, m<sub>31</sub></th><td>5.6&nbsp;d</td><td>17.0&nbsp;d</td></tr>
+                </tbody>
+              </table>
+              <p class="pv-h">By strength of the announcement (approach B)</p>
+              <table>
+                <thead><tr><th scope="col">Announcement</th><th scope="col">π<sub>3</sub></th><th scope="col">m<sub>31</sub></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">A&nbsp;=&nbsp;−1, easing</th><td>0.6%</td><td>3.3&nbsp;d</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;0, no announcement</th><td>5.7%</td><td>5.6&nbsp;d</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;1</th><td>40.0%</td><td>16.0&nbsp;d</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;1.5</th><td>65.8%</td><td>37.2&nbsp;d</td></tr>
+                  <tr><th scope="row">A&nbsp;=&nbsp;2, aggressive announcement</th><td>82.6%</td><td>105.2&nbsp;d</td></tr>
+                </tbody>
+              </table>
+              <p>The effect is <b>strongly non-linear</b>: beyond A&nbsp;=&nbsp;1, p<sub>33</sub> gets close to 1 and the way back to calm lengthens very fast. Conversely, even an easing announcement does not bring m<sub>31</sub> below 3&nbsp;days, since a crisis cannot go straight back to calm.</p>
+              <p class="pv-h">Checks</p>
+              <ul>
+                <li><b>Monte Carlo</b>: over a 200,000-step path, the share of time spent in each state is within 0.5&nbsp;point of the computed stationary distribution, in both regimes (ergodic theorem).</li>
+                <li><b>The two approaches agree</b>: the logit at A&nbsp;=&nbsp;1 nearly gives back the tension regime (π<sub>3</sub>&nbsp;=&nbsp;40.0% against 41.9%, m<sub>31</sub>&nbsp;=&nbsp;16.0 against 17.0&nbsp;days).</li>
+                <li><b>Matrices</b>: every row sums to 1, and the logit at A&nbsp;=&nbsp;0 gives back P<sup>(0)</sup>; both are checked in the notebook.</li>
+              </ul>
+              <p>A stated limit: the matrices and coefficients are set by hand to show the mechanism, not estimated from data. In this model an announcement has no effect once it ends; a moving average of recent announcements would give the market a memory of shocks.</p>
+            </div>
+          </details>
+          <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>Python</b> · NumPy · Matplotlib · Jupyter</p>
+          <div class="plinks"><a href="https://github.com/mariusrorive-del/regimes-markov/blob/main/approche.ipynb" target="_blank" rel="noopener"><span lang="fr">Ouvrir le notebook</span><span lang="en">Open the notebook (in French)</span> →</a></div>
+        </div>
+      </div>
+
       <div class="item rv" id="stats">
         <div class="when"><span lang="fr">INSA Toulouse<span class="sep"> · </span><br>janvier 2026</span><span lang="en">INSA Toulouse<span class="sep"> · </span><br>January 2026</span></div>
         <div>
@@ -807,6 +899,7 @@
     {g:'p',i:'→',fr:'LLM : grands modèles de langage',en:'LLMs: large language models',k:'ia ai verifai',href:'/ia.html'},
     {g:'d',i:'CV',fr:'Ouvrir le CV (PDF)',en:'Open the CV (PDF)',k:'resume',ext:1,href:function(){return root.dataset.lang==='en'?'/cv/CV-Marius-Rorive-EN.pdf':'/cv/CV-Marius-Rorive-FR.pdf'}},
     {g:'d',i:'nb',fr:'Notebook : le modèle de Heston',en:'Notebook: the Heston model',k:'python volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/heston/blob/main/heston.ipynb'},
+    {g:'d',i:'nb',fr:'Notebook : régimes de marché et chaînes de Markov',en:'Notebook: market regimes and Markov chains',k:'markov tarifs tariffs volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/regimes-markov/blob/main/approche.ipynb'},
     {g:'d',i:'in',fr:'LinkedIn',en:'LinkedIn',ext:1,href:'https://www.linkedin.com/in/marius-rorive-71a400212/'},
     {g:'d',i:'gh',fr:'GitHub',en:'GitHub',k:'code',ext:1,href:'https://github.com/mariusrorive-del'},
     {g:'a',i:'@',fr:"Copier l'adresse e-mail",en:'Copy the e-mail address',k:'mail contact',run:copyMail},

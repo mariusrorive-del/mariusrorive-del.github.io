@@ -222,6 +222,7 @@
     {g:'p',i:'→',fr:'LLM : grands modèles de langage',en:'LLMs: large language models',k:'ia ai verifai',href:'/ia.html'},
     {g:'d',i:'CV',fr:'Ouvrir le CV (PDF)',en:'Open the CV (PDF)',k:'resume',ext:1,href:function(){return root.dataset.lang==='en'?'/cv/CV-Marius-Rorive-EN.pdf':'/cv/CV-Marius-Rorive-FR.pdf'}},
     {g:'d',i:'nb',fr:'Notebook : le modèle de Heston',en:'Notebook: the Heston model',k:'python volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/heston/blob/main/heston.ipynb'},
+    {g:'d',i:'nb',fr:'Notebook : régimes de marché et chaînes de Markov',en:'Notebook: market regimes and Markov chains',k:'markov tarifs tariffs volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/regimes-markov/blob/main/approche.ipynb'},
     {g:'d',i:'in',fr:'LinkedIn',en:'LinkedIn',ext:1,href:'https://www.linkedin.com/in/marius-rorive-71a400212/'},
     {g:'d',i:'gh',fr:'GitHub',en:'GitHub',k:'code',ext:1,href:'https://github.com/mariusrorive-del'},
     {g:'a',i:'@',fr:"Copier l'adresse e-mail",en:'Copy the e-mail address',k:'mail contact',run:copyMail},
