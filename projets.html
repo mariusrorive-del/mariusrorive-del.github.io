@@ -400,6 +400,72 @@
         </div>
       </div>
 
+      <div class="item rv" id="sondages">
+        <div class="when"><span lang="fr">Projet personnel<span class="sep"> · </span><br>décembre 2026</span><span lang="en">Personal project<span class="sep"> · </span><br>December 2026</span></div>
+        <div>
+          <div class="head"><h3><span lang="fr">Sondages de la présidentielle 2027 et ACP</span><span lang="en">2027 presidential polls and PCA</span></h3></div>
+          <div class="role"><span lang="fr">Le cas de <b>David Lisnard</b>, à partir des sondages de trois instituts</span><span lang="en">The case of <b>David Lisnard</b>, from the polls of three firms</span></div>
+          <p class="desc"><span lang="fr">Où se situe un candidat dans l'opinion, et que révèlent des <b>analyses en composantes principales</b> sur les tableaux publiés par les instituts&nbsp;? Les chiffres sont recopiés des rapports, puis analysés en Python avec une ACP codée à la main.</span><span lang="en">Where does a candidate stand in public opinion, and what do <b>principal component analyses</b> of the tables published by polling firms reveal? The figures are copied from the reports, then analysed in Python with a hand-coded PCA.</span></p>
+          <ul lang="fr"><li>Intentions de vote dans six hypothèses de premier tour, avec un intervalle de confiance, reports de voix selon le vote de 2022, potentiel électoral et second tour</li><li>Quatre ACP sur les tableaux 14&nbsp;candidats × 8&nbsp;proximités partisanes et sur 11&nbsp;indicateurs nationaux, avec l'intention de vote en variable supplémentaire</li><li>ACP des sous-groupes socio-démographiques (sexe, âge, statut), avec les électorats de 2022 projetés en individus supplémentaires</li><li>Second tour face à Marine Le Pen selon le profil des électeurs</li></ul>
+          <ul lang="en"><li>Voting intentions in six first-round scenarios, with a confidence interval, vote transfers by 2022 vote, electoral potential and runoff</li><li>Four PCAs on the 14&nbsp;candidates × 8&nbsp;party-affinity tables and on 11&nbsp;national indicators, with voting intention as a supplementary variable</li><li>PCA of socio-demographic subgroups (sex, age, status), with the 2022 electorates projected as supplementary individuals</li><li>Runoff against Marine Le Pen by voter profile</li></ul>
+          <p class="meta"><span class="pill"><span lang="fr">En chiffres</span><span lang="en">In figures</span></span><span lang="fr">Un seul candidat porte <b>32&nbsp;%</b> de l'inertie du premier axe&nbsp;; retiré du calcul puis projeté, il reste au-delà de tous les autres sur l'axe gauche-droite</span><span lang="en">A single candidate carries <b>32%</b> of the inertia of the first axis; removed from the computation and projected back, he still lies beyond all the others on the left-right axis</span></p>
+          <details class="proto"><summary><span lang="fr">Protocole et validation</span><span lang="en">Method and validation</span></summary>
+            <div class="pv" lang="fr">
+              <p class="pv-h">Sources</p>
+              <table>
+                <thead><tr><th scope="col">Institut</th><th scope="col">Terrain</th><th scope="col">Échantillon</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Harris Interactive</th><td>2-3&nbsp;déc. 2026</td><td>2&nbsp;103 inscrits</td></tr>
+                  <tr><th scope="row">OpinionWay</th><td>25-26&nbsp;nov. 2026</td><td>912 inscrits</td></tr>
+                  <tr><th scope="row">Odoxa</th><td>2-3&nbsp;déc. 2026</td><td>1&nbsp;202 inscrits</td></tr>
+                </tbody>
+              </table>
+              <p class="pv-h">Les quatre ACP</p>
+              <dl>
+                <dt>A</dt><dd>14 candidats × 8 proximités&nbsp;: part jugeant que son élection ferait évoluer le pays «&nbsp;dans le bon sens&nbsp;»</dd>
+                <dt>B</dt><dd>les mêmes candidats, 4 questions × 8 proximités (32 variables)</dd>
+                <dt>C</dt><dd>14 candidats × 11 indicateurs nationaux (notes de potentiel, effet attendu, dynamique perçue)</dd>
+                <dt>D</dt><dd>le tableau A transposé&nbsp;: les 8 électorats décrits par leur jugement sur les 14 candidats</dd>
+              </dl>
+              <p class="pv-h">Contrôles</p>
+              <ul>
+                <li><b>Calcul</b>&nbsp;: ACP normée par décomposition en valeurs singulières, codée à la main&nbsp;; les coordonnées de l'ACP A sont identiques à celles de <code>prcomp</code> sous R, à 10<sup>−4</sup> près et au signe des axes près.</li>
+                <li><b>Robustesse</b>&nbsp;: Lisnard fournit 32&nbsp;% de l'inertie du premier axe de l'ACP A. Sans lui, l'inertie des deux premiers axes change à peine (39&nbsp;% et 30&nbsp;% au lieu de 41&nbsp;% et 29&nbsp;%)&nbsp;; projeté sur ces axes, il reste le plus à droite, Le Pen compris.</li>
+                <li><b>Reproductibilité</b>&nbsp;: le notebook, relancé de zéro, redonne exactement tous les résultats affichés.</li>
+              </ul>
+              <p>Limites&nbsp;: 14&nbsp;individus et une seule vague par ACP, l'analyse est descriptive&nbsp;; pourcentages arrondis à l'unité&nbsp;; petits sous-groupes (18-24&nbsp;ans), où la marge d'erreur dépasse souvent ±&nbsp;8&nbsp;points&nbsp;; aucun institut ne publie le diplôme.</p>
+            </div>
+            <div class="pv" lang="en">
+              <p class="pv-h">Sources</p>
+              <table>
+                <thead><tr><th scope="col">Polling firm</th><th scope="col">Fieldwork</th><th scope="col">Sample</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Harris Interactive</th><td>Dec 2-3, 2026</td><td>2,103 registered voters</td></tr>
+                  <tr><th scope="row">OpinionWay</th><td>Nov 25-26, 2026</td><td>912 registered voters</td></tr>
+                  <tr><th scope="row">Odoxa</th><td>Dec 2-3, 2026</td><td>1,202 registered voters</td></tr>
+                </tbody>
+              </table>
+              <p class="pv-h">The four PCAs</p>
+              <dl>
+                <dt>A</dt><dd>14 candidates × 8 party affinities: share saying their election would move the country "in the right direction"</dd>
+                <dt>B</dt><dd>the same candidates, 4 questions × 8 affinities (32 variables)</dd>
+                <dt>C</dt><dd>14 candidates × 11 national indicators (potential scores, expected effect, perceived momentum)</dd>
+                <dt>D</dt><dd>table A transposed: the 8 electorates described by their view of the 14 candidates</dd>
+              </dl>
+              <p class="pv-h">Checks</p>
+              <ul>
+                <li><b>Computation</b>: standardized PCA by singular value decomposition, coded by hand; the coordinates of PCA A match R's <code>prcomp</code> to within 10<sup>−4</sup>, up to the sign of the axes.</li>
+                <li><b>Robustness</b>: Lisnard provides 32% of the inertia of the first axis of PCA A. Without him, the inertia of the first two axes barely changes (39% and 30% instead of 41% and 29%); projected onto these axes, he is still the furthest right, Le Pen included.</li>
+                <li><b>Reproducibility</b>: run again from scratch, the notebook gives back every result it shows.</li>
+              </ul>
+              <p>Limits: 14&nbsp;individuals and a single wave per PCA, so the analysis is descriptive; percentages rounded to the unit; small subgroups (18-24), where the margin of error often exceeds ±&nbsp;8&nbsp;points; no firm publishes education level.</p>
+            </div>
+          </details>
+          <p class="meta"><span class="pill"><span lang="fr">Outils</span><span lang="en">Tools</span></span><b>Python</b> · NumPy · pandas · Matplotlib · Jupyter</p>
+          <div class="plinks"><a href="https://github.com/mariusrorive-del/acp-sondages-2027/blob/master/lisnard_socio.ipynb" target="_blank" rel="noopener"><span lang="fr">Ouvrir le notebook</span><span lang="en">Open the notebook (in French)</span> →</a></div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -900,6 +966,7 @@
     {g:'d',i:'CV',fr:'Ouvrir le CV (PDF)',en:'Open the CV (PDF)',k:'resume',ext:1,href:function(){return root.dataset.lang==='en'?'/cv/CV-Marius-Rorive-EN.pdf':'/cv/CV-Marius-Rorive-FR.pdf'}},
     {g:'d',i:'nb',fr:'Notebook : le modèle de Heston',en:'Notebook: the Heston model',k:'python volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/heston/blob/main/heston.ipynb'},
     {g:'d',i:'nb',fr:'Notebook : régimes de marché et chaînes de Markov',en:'Notebook: market regimes and Markov chains',k:'markov tarifs tariffs volatilite volatility',ext:1,href:'https://github.com/mariusrorive-del/regimes-markov/blob/main/approche.ipynb'},
+    {g:'d',i:'nb',fr:'Notebook : sondages de la présidentielle 2027 et ACP',en:'Notebook: 2027 presidential polls and PCA',k:'acp pca sondages polls lisnard presidentielle election statistique',ext:1,href:'https://github.com/mariusrorive-del/acp-sondages-2027/blob/master/lisnard_socio.ipynb'},
     {g:'d',i:'in',fr:'LinkedIn',en:'LinkedIn',ext:1,href:'https://www.linkedin.com/in/marius-rorive-71a400212/'},
     {g:'d',i:'gh',fr:'GitHub',en:'GitHub',k:'code',ext:1,href:'https://github.com/mariusrorive-del'},
     {g:'a',i:'@',fr:"Copier l'adresse e-mail",en:'Copy the e-mail address',k:'mail contact',run:copyMail},
